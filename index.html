@@ -7,16 +7,16 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-top: #58667c;
-      --bg-mid: #3c4759;
-      --bg-bot: #27303f;
-      --card: rgba(23, 30, 42, 0.94);
-      --border: rgba(255, 255, 255, 0.1);
+      --bg-top: #4b5a70;
+      --bg-mid: #323e50;
+      --bg-bot: #1f2733;
+      --card: rgba(20, 27, 38, 0.94);
+      --border: rgba(255, 255, 255, 0.11);
       --text: #f8fafc;
-      --muted: #b0bccf;
-      --gold-1: #fff6b3;
-      --gold-2: #ffd038;
-      --gold-3: #e09112;
+      --muted: #b3c0d4;
+      --gold-1: #fff9c4;
+      --gold-2: #ffd43b;
+      --gold-3: #d9820b;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -27,9 +27,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.14), transparent 42%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+        radial-gradient(circle at 50% 18%, rgba(255, 212, 59, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
     .app { max-width: 480px; margin: 0 auto; padding: 12px 14px 20px; }
@@ -44,20 +45,22 @@
 
     .bal-chip {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(20, 26, 36, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 5px 12px 5px 7px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      background: rgba(16, 22, 32, 0.92); border: 1px solid rgba(255, 212, 59, 0.25);
+      padding: 5px 12px 5px 8px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     .user-avatar {
       width: 34px; height: 34px; border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #7c2d12);
+      background: linear-gradient(135deg, #fbbf24, #92400e);
       color: #fff; font-weight: 900; font-size: 13px;
       display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
     }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 15px; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+      border-radius: 20px; padding: 15px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       margin-bottom: 12px;
     }
 
@@ -80,15 +83,60 @@
     }
     .btn-pill.done { background: rgba(74, 222, 128, 0.16); color: #86efac; }
 
-    /* Tap Coin */
-    .tap-center { display: flex; flex-direction: column; align-items: center; }
-    .bal-huge { display: flex; align-items: center; gap: 10px; font-size: 38px; font-weight: 900; margin: 4px 0 14px; }
-    .big-coin-btn {
-      width: 224px; height: 224px; border-radius: 50%; border: none; background: transparent;
-      cursor: pointer; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.5));
-      transition: transform 0.08s ease;
+    /* 3D / 4D Shining Coin */
+    .tap-center { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+    .bal-huge {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 40px; font-weight: 900; margin: 4px 0 16px;
+      text-shadow: 0 4px 16px rgba(255, 212, 59, 0.25);
     }
-    .big-coin-btn:active { transform: scale(0.93); }
+
+    .coin-stage {
+      position: relative; width: 256px; height: 256px;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 900px;
+    }
+
+    .coin-halo {
+      position: absolute; width: 244px; height: 244px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 115, 0.45) 42%, rgba(245, 158, 11, 0.18) 65%, transparent 75%);
+      animation: haloPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .coin-glint-ring {
+      position: absolute; width: 234px; height: 234px; border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: rgba(255, 250, 190, 0.9);
+      border-right-color: rgba(255, 212, 59, 0.55);
+      animation: ringSpin 3.6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes ringSpin { to { transform: rotate(360deg); } }
+
+    .big-coin-btn {
+      position: relative; width: 222px; height: 222px; border-radius: 50%;
+      border: none; background: transparent; cursor: pointer; padding: 0;
+      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 26px rgba(255, 212, 59, 0.35));
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .big-coin-btn:active { transform: scale(0.92) rotateY(10deg); }
+
+    .float-plus {
+      position: absolute; font-size: 24px; font-weight: 900; color: #fff7ae;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85); pointer-events: none;
+      animation: floatUp 0.72s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -72px) scale(1.2); }
+    }
 
     /* Games */
     .game-select-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
@@ -113,43 +161,107 @@
       font-size: 14px; font-weight: 900; cursor: pointer;
     }
 
-    .board-frame {
-      background: linear-gradient(145deg, #5d3a19, #2b1808);
-      padding: 7px; border-radius: 18px; max-width: 400px; margin: 10px auto;
+    /* 1. SHASHKA BOARD (Image 1 style: wood frame, cream + terracotta/wood squares, concentric discs) */
+    .checkers-outer {
+      background: #1f6e34;
+      padding: 14px 8px;
+      border-radius: 18px;
+      max-width: 408px;
+      margin: 10px auto;
       box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
     }
-    .board-wrap {
-      width: 100%; aspect-ratio: 1 / 1;
-      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
-      border-radius: 12px; overflow: hidden;
-    }
-    .sq { display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
-    .sq.light { background: linear-gradient(145deg, #f3e2c4, #dfc499); }
-    .sq.dark { background: linear-gradient(145deg, #744a26, #533216); }
-    .sq.selected { background: linear-gradient(145deg, #2563eb, #1d4ed8) !important; box-shadow: inset 0 0 0 3px #93c5fd; }
-    .sq.hint::after {
-      content: ""; width: 16px; height: 16px; border-radius: 50%;
-      background: #22c55e; border: 2px solid #fff; z-index: 3;
+
+    .checkers-wood-frame {
+      background: linear-gradient(180deg, #d79a52, #a56426);
+      border: 3px solid #6f3e12;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: inset 0 2px 5px rgba(255, 232, 185, 0.6), 0 8px 18px rgba(0, 0, 0, 0.45);
     }
 
-    .checker-disc {
-      width: 78%; height: 78%; border-radius: 50%;
+    .checkers-grid {
+      width: 100%; aspect-ratio: 1 / 1;
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      border: 2px solid #5c310b;
+    }
+
+    .c-sq { display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
+    .c-sq.light { background: linear-gradient(145deg, #f3ddb0, #e1c088); }
+    .c-sq.dark { background: linear-gradient(145deg, #c66b2d, #9f4c19); }
+    .c-sq.selected { box-shadow: inset 0 0 0 3px #38bdf8; filter: brightness(1.08); }
+    .c-sq.hint::after {
+      content: ""; width: 16px; height: 16px; border-radius: 50%;
+      background: #22c55e; border: 2px solid #fff; z-index: 4;
+    }
+
+    .checker-piece-img {
+      width: 80%; height: 80%; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .checker-disc.w-disc {
-      background: radial-gradient(circle at 32% 28%, #fff, #cbd5e1 65%, #94a3b8 100%);
-      box-shadow: 0 5px 0 #64748b, 0 8px 12px rgba(0, 0, 0, 0.45);
+    .checker-piece-img.w {
+      background: radial-gradient(circle at 35% 30%, #ffffff, #e2e8f0 68%, #94a3b8 100%);
+      box-shadow: 0 4px 7px rgba(0, 0, 0, 0.45), inset 0 0 0 4px #cbd5e1, inset 0 0 0 8px #f8fafc, inset 0 0 0 11px #94a3b8;
     }
-    .checker-disc.b-disc {
-      background: radial-gradient(circle at 32% 28%, #475569, #1e293b 65%, #090d16 100%);
-      box-shadow: 0 5px 0 #05080f, 0 8px 12px rgba(0, 0, 0, 0.55);
+    .checker-piece-img.b {
+      background: radial-gradient(circle at 35% 30%, #4b5563, #1f2937 68%, #090d16 100%);
+      box-shadow: 0 4px 7px rgba(0, 0, 0, 0.55), inset 0 0 0 4px #374151, inset 0 0 0 8px #111827, inset 0 0 0 11px #4b5563;
     }
-    .king-crown { position: absolute; font-size: 15px; z-index: 2; }
+    .damka-star {
+      position: relative; z-index: 3; font-size: 15px; color: #f59e0b;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 2. SHAXMAT BOARD (Image 2 style: dark wood table, warm wood board, coordinates, 3D pieces, NO restart / NO beginner level) */
+    .chess-table-bg {
+      background: repeating-linear-gradient(90deg, #4b3220 0px, #583b26 36px, #432c1b 72px);
+      padding: 12px 8px;
+      border-radius: 18px;
+      max-width: 408px;
+      margin: 10px auto;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .chess-board-shell {
+      background: linear-gradient(145deg, #c99a63, #8c5d2f);
+      border: 2px solid #472b12;
+      border-radius: 6px;
+      padding: 14px;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .chess-grid {
+      width: 100%; aspect-ratio: 1 / 1;
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      border: 1.5px solid #3c220c;
+    }
+
+    .ch-sq { display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
+    .ch-sq.light { background: #e8cfa4; }
+    .ch-sq.dark { background: #764927; }
+    .ch-sq.selected { background: #2563eb !important; box-shadow: inset 0 0 0 3px #bfdbfe; }
+    .ch-sq.hint::after {
+      content: ""; width: 15px; height: 15px; border-radius: 50%;
+      background: rgba(34, 197, 94, 0.9); border: 2px solid #fff; z-index: 4;
+    }
+
+    .coord-files {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      text-align: center; font-size: 9px; font-weight: 800; color: #2b1808; margin-top: 2px;
+    }
+
+    /* Profile Promo */
+    .promo-row { display: flex; gap: 8px; margin-top: 10px; }
+    .promo-inp {
+      flex: 1; background: rgba(13, 18, 28, 0.85); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px; padding: 11px 12px; color: #fff; font-weight: 800; outline: none;
+      text-transform: uppercase;
+    }
 
     /* Dock */
     .dock {
       position: fixed; left: 12px; right: 12px; bottom: 10px; max-width: 456px; margin: 0 auto;
-      height: 64px; background: rgba(20, 26, 36, 0.96); border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 64px; background: rgba(18, 24, 34, 0.96); border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 24px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; z-index: 40;
     }
     .dock-btn {
@@ -164,9 +276,9 @@
 
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-80px);
-      background: rgba(15, 20, 30, 0.96); color: #fff; border: 1px solid rgba(255, 208, 56, 0.45);
+      background: rgba(15, 20, 30, 0.96); color: #fff; border: 1px solid rgba(255, 212, 59, 0.5);
       padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 800; z-index: 90;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease; max-width: 92%; text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
@@ -176,10 +288,18 @@
 
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <radialGradient id="zGoldFace" cx="34%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#fff8c2" />
-        <stop offset="45%" stop-color="#ffd236" />
-        <stop offset="100%" stop-color="#9e5200" />
+      <linearGradient id="rim3D" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fffbe0" />
+        <stop offset="35%" stop-color="#ffd43b" />
+        <stop offset="75%" stop-color="#c97706" />
+        <stop offset="100%" stop-color="#6b3500" />
+      </linearGradient>
+      <radialGradient id="face4D" cx="32%" cy="26%" r="74%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="22%" stop-color="#fff3a1" />
+        <stop offset="56%" stop-color="#ffca28" />
+        <stop offset="88%" stop-color="#c97200" />
+        <stop offset="100%" stop-color="#6e3600" />
       </radialGradient>
     </defs>
   </svg>
@@ -189,28 +309,45 @@
       <div class="page-heading" id="topHeading">ZumiCoin</div>
       <div class="top-right">
         <div class="bal-chip">🪙 <span id="topBalText">1 000</span></div>
-        <div class="user-avatar">Z</div>
+        <div class="user-avatar" id="topAva">Z</div>
       </div>
     </div>
 
-    <!-- TANGA -->
+    <!-- 1. TANGA (4D/3D Yaltirab turadigan Coin) -->
     <section id="view-tap" class="view active">
       <div class="tap-center">
         <div class="sub-txt">BALANS</div>
         <div class="bal-huge">🪙 <span id="centerBalText">1 000</span></div>
-        <button class="big-coin-btn" id="tapCoinBtn">
-          <svg viewBox="0 0 240 240" width="100%" height="100%">
-            <circle cx="120" cy="120" r="112" fill="#eab308" />
-            <circle cx="120" cy="120" r="100" fill="url(#zGoldFace)" />
-            <path d="M84 82 L96 48 L120 68 L144 48 L156 82 Z" fill="#ffd942" stroke="#5e2d00" stroke-width="4" />
-            <text x="120" y="142" text-anchor="middle" font-size="56" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="7" paint-order="stroke fill">Zumi</text>
-          </svg>
-        </button>
-        <div class="sub-txt" style="margin-top:12px;">Har bir bosish +1 Zumi</div>
+
+        <div class="coin-stage" id="coinStage">
+          <div class="coin-halo"></div>
+          <div class="coin-glint-ring"></div>
+          <button class="big-coin-btn" id="tapCoinBtn" aria-label="Zumi Coin">
+            <svg viewBox="0 0 260 260" width="100%" height="100%">
+              <circle cx="130" cy="130" r="122" fill="url(#rim3D)" />
+              <circle cx="130" cy="130" r="113" fill="#6b3500" />
+              <circle cx="130" cy="130" r="109" fill="url(#rim3D)" />
+              <circle cx="130" cy="130" r="101" fill="url(#face4D)" />
+              <circle cx="130" cy="130" r="93" fill="none" stroke="rgba(120, 56, 0, 0.35)" stroke-width="2.5" stroke-dasharray="6 5" />
+              <!-- Crown -->
+              <path d="M90 84 L102 48 L130 70 L158 48 L170 84 Z" fill="url(#face4D)" stroke="#5c2b00" stroke-width="4.5" stroke-linejoin="round" />
+              <circle cx="102" cy="44" r="4.5" fill="#fffbe0" stroke="#5c2b00" stroke-width="2" />
+              <circle cx="130" cy="64" r="5" fill="#fffbe0" stroke="#5c2b00" stroke-width="2" />
+              <circle cx="158" cy="44" r="4.5" fill="#fffbe0" stroke="#5c2b00" stroke-width="2" />
+              <!-- Zumi text -->
+              <text x="130" y="152" text-anchor="middle" font-size="60" font-weight="900" fill="#ffe055" stroke="#592900" stroke-width="8" paint-order="stroke fill">Zumi</text>
+              <!-- 4D specular highlight -->
+              <ellipse cx="78" cy="66" rx="22" ry="8" transform="rotate(-36 78 66)" fill="#ffffff" opacity="0.68" />
+              <ellipse cx="186" cy="196" rx="18" ry="7" transform="rotate(-36 186 196)" fill="#ffffff" opacity="0.4" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sub-txt" style="margin-top:12px;">Tangani bosing — har bir bosish +1 ZUMI</div>
       </div>
     </section>
 
-    <!-- VAZIFALAR (FAQAT DO'ST + @zumi_coin, @zumi_promo, @zumi_chati) -->
+    <!-- 2. VAZIFALAR -->
     <section id="view-tasks" class="view">
       <div class="card">
         <div class="task-row">
@@ -239,22 +376,25 @@
             <div style="font-weight:800;">Do'st taklif qilish</div>
             <div class="sub-txt">+500 Zumi · Do'stingiz kirganda</div>
           </div>
-          <button class="btn-pill" onclick="inviteFriend()">Taklif qilish</button>
+          <button class="btn-pill" onclick="toast('Botdagi «Do\'st taklif qilish» tugmasidan havola oling!')">Taklif qilish</button>
         </div>
       </div>
     </section>
 
-    <!-- O'YINLAR (SHASHKA & SHAXMAT) -->
+    <!-- 3. O'YINLAR (SHASHKA & SHAXMAT) -->
     <section id="view-games" class="view">
       <div id="gameLobby">
         <div class="game-select-grid">
           <div class="game-mode-card selected" id="mode-checkers" onclick="selectMode('checkers')">
-            <div style="font-size:34px;">⚪⚫</div>
-            <div style="font-weight:900;margin-top:6px;">Shashka</div>
-            <div class="sub-txt" style="font-size:11px;">Ko'p karrali urish + Damka</div>
+            <div style="display:flex;justify-content:center;gap:6px;margin-bottom:6px;">
+              <span class="checker-piece-img w" style="width:28px;height:28px;"></span>
+              <span class="checker-piece-img b" style="width:28px;height:28px;"></span>
+            </div>
+            <div style="font-weight:900;">Shashka</div>
+            <div class="sub-txt" style="font-size:11px;">Zanjir urish + Damka</div>
           </div>
           <div class="game-mode-card" id="mode-chess" onclick="selectMode('chess')">
-            <div style="font-size:34px;">♞♛</div>
+            <div style="font-size:32px;line-height:1;">♞♛</div>
             <div style="font-weight:900;margin-top:6px;">Shaxmat</div>
             <div class="sub-txt" style="font-size:11px;">Kuchli AI · 1.5x yutuq</div>
           </div>
@@ -276,22 +416,29 @@
           <div style="font-weight:900;color:#fde047;" id="matchRewardInfo">200 → 300</div>
         </div>
 
-        <div class="board-frame">
-          <div class="board-wrap" id="boardGrid"></div>
-        </div>
+        <div id="boardContainer"></div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:408px;margin:0 auto;">
           <button class="btn-pill" style="background:rgba(255,255,255,0.1);color:#fff;" onclick="surrender()">Taslim bo'lish</button>
           <button class="btn-pill" style="background:rgba(255,255,255,0.1);color:#fff;" onclick="backToLobby()">Menyu</button>
         </div>
       </div>
     </section>
 
-    <!-- PROFIL -->
+    <!-- 4. PROFIL (PROMOKOD + ALOQA) -->
     <section id="view-profile" class="view">
       <div class="card" style="text-align:center;">
         <div style="font-size:22px;font-weight:900;">ZumiCoin</div>
-        <div class="sub-txt" style="margin-top:6px;">Reklama va hamkorlik: <b>@ToychiyevShohjahon</b></div>
+        <div class="sub-txt" style="margin-top:4px;">Reklama va hamkorlik: <b>@ToychiyevShohjahon</b></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:900;font-size:15px;">🎟️ Promokod kiritish</div>
+        <div class="sub-txt" style="margin-top:2px;">Promokod yozib qo'shimcha Zumi oling</div>
+        <div class="promo-row">
+          <input id="promoInput" class="promo-inp" placeholder="PROMOKOD" />
+          <button class="btn-pill" onclick="redeemPromo()">Olish</button>
+        </div>
       </div>
     </section>
   </div>
@@ -307,14 +454,22 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
+    const PROMO_CODES = {
+      ZUMI100: 500,
+      ZUMI2026: 1000,
+      ZUMI500: 500
+    };
+
     const state = {
       bal: Number(localStorage.getItem("zc_b") || 1000),
-      done: JSON.parse(localStorage.getItem("zc_d") || "[]")
+      done: JSON.parse(localStorage.getItem("zc_d") || "[]"),
+      usedPromo: JSON.parse(localStorage.getItem("zc_up") || "[]")
     };
 
     function save() {
       localStorage.setItem("zc_b", String(state.bal));
       localStorage.setItem("zc_d", JSON.stringify(state.done));
+      localStorage.setItem("zc_up", JSON.stringify(state.usedPromo));
     }
 
     function fmt(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -324,7 +479,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 2500);
+      window._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function syncUI() {
@@ -344,10 +499,21 @@
       document.getElementById("topHeading").textContent = titles[tab] || "ZumiCoin";
     }
 
-    document.getElementById("tapCoinBtn").onclick = () => {
+    const coinStage = document.getElementById("coinStage");
+    document.getElementById("tapCoinBtn").onclick = (e) => {
       state.bal += 1;
       save();
       syncUI();
+      const rect = coinStage.getBoundingClientRect();
+      const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
+      const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
+      const p = document.createElement("div");
+      p.className = "float-plus";
+      p.textContent = "+1 ✨";
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      coinStage.appendChild(p);
+      setTimeout(() => p.remove(), 720);
     };
 
     function claimChannelTask(id, url, reward) {
@@ -364,11 +530,22 @@
       }
     }
 
-    function inviteFriend() {
-      toast("Do'st taklif havolasini botdagi «Do'st taklif qilish» tugmasidan oling!");
+    function redeemPromo() {
+      const inp = document.getElementById("promoInput");
+      const code = (inp.value || "").trim().toUpperCase();
+      if (!code) return toast("Promokodni kiriting!");
+      if (state.usedPromo.includes(code)) return toast("Bu promokod ishlatilgan!");
+      const reward = PROMO_CODES[code];
+      if (!reward) return toast("Promokod topilmadi!");
+      state.usedPromo.push(code);
+      state.bal += reward;
+      save();
+      syncUI();
+      inp.value = "";
+      toast(`🎉 +${fmt(reward)} Zumi balansingizga qo'shildi!`);
     }
 
-    // Games
+    /* ==================== SHASHKA & SHAXMAT ENGINE ==================== */
     const STAKES = [200, 500, 1000, 2000, 5000, 10000];
     let mode = "checkers", stake = 200;
     const match = { active: false, board: [], turn: "w", sel: null, hints: [], aiTimer: null };
@@ -410,7 +587,19 @@
       return b;
     }
 
-    const GLYPH = { w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
+    function chessPieceSvg(p) {
+      const fill = p.color === "w" ? "#f8f4ec" : "#1c222d";
+      const stroke = p.color === "w" ? "#3f2e1e" : "#cbd5e1";
+      const map = {
+        p: `<circle cx="32" cy="21" r="8.5" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><path d="M21 49 C23 37, 41 37, 43 49 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`,
+        r: `<rect x="20" y="19" width="24" height="8" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/><rect x="23" y="27" width="18" height="22" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`,
+        n: `<path d="M22 49 L24 34 C24 23, 35 14, 45 19 L46 25 L37 29 L43 37 L38 49 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`,
+        b: `<path d="M32 12 C24 21, 22 33, 25 49 L39 49 C42 33, 40 21, 32 12 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/><circle cx="32" cy="11" r="3.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`,
+        q: `<path d="M17 21 L25 36 L32 17 L39 36 L47 21 L42 49 L22 49 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="14" r="3.6" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`,
+        k: `<path d="M32 10 V20 M27 15 H37" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/><path d="M21 49 L23 26 L41 26 L43 49 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.4"/><rect x="17" y="49" width="30" height="6" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>`
+      };
+      return `<svg viewBox="0 0 64 64" width="84%" height="84%" style="filter:drop-shadow(0 4px 4px rgba(0,0,0,0.45))">${map[p.type] || map.p}</svg>`;
+    }
 
     function getCheckersPieceMoves(b, r, c) {
       const p = b[r][c];
@@ -540,34 +729,49 @@
     }
 
     function renderBoard() {
-      const grid = document.getElementById("boardGrid");
-      grid.innerHTML = "";
+      const container = document.getElementById("boardContainer");
+      let cellsHtml = "";
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-          const sq = document.createElement("div");
-          sq.className = `sq ${(r + c) % 2 === 1 ? "dark" : "light"}`;
-          if (match.sel && match.sel.r === r && match.sel.c === c) sq.classList.add("selected");
-          if (match.hints.some(h => h.r === r && h.c === c)) sq.classList.add("hint");
-
+          const isDark = (r + c) % 2 === 1;
+          const isSel = match.sel && match.sel.r === r && match.sel.c === c;
+          const isHint = match.hints.some(h => h.r === r && h.c === c);
           const p = match.board[r][c];
+          let pieceHtml = "";
+
           if (p) {
             if (mode === "checkers") {
-              const d = document.createElement("div");
-              d.className = `checker-disc ${p.color === "w" ? "w-disc" : "b-disc"}`;
-              if (p.king) {
-                const k = document.createElement("span");
-                k.className = "king-crown"; k.textContent = "👑";
-                d.appendChild(k);
-              }
-              sq.appendChild(d);
+              pieceHtml = `<div class="checker-piece-img ${p.color}">${p.king ? '<span class="damka-star">👑</span>' : ""}</div>`;
             } else {
-              sq.textContent = GLYPH[p.color][p.type];
-              sq.style.fontSize = "26px";
+              pieceHtml = chessPieceSvg(p);
             }
           }
-          sq.onclick = () => onSqClick(r, c);
-          grid.appendChild(sq);
+
+          const sqCls = mode === "checkers"
+            ? `c-sq ${isDark ? "dark" : "light"} ${isSel ? "selected" : ""} ${isHint ? "hint" : ""}`
+            : `ch-sq ${isDark ? "dark" : "light"} ${isSel ? "selected" : ""} ${isHint ? "hint" : ""}`;
+
+          cellsHtml += `<div class="${sqCls}" onclick="onSqClick(${r},${c})">${pieceHtml}</div>`;
         }
+      }
+
+      if (mode === "checkers") {
+        container.innerHTML = `
+          <div class="checkers-outer">
+            <div class="checkers-wood-frame">
+              <div class="checkers-grid">${cellsHtml}</div>
+            </div>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="chess-table-bg">
+            <div class="chess-board-shell">
+              <div class="chess-grid">${cellsHtml}</div>
+              <div class="coord-files">
+                <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
+              </div>
+            </div>
+          </div>`;
       }
     }
 
