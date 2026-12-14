@@ -1,10 +1,12 @@
 import json
 import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from datetime import datetime
 import telebot
 from telebot import types
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9236564823")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9236564823:AAEelzaBZA6DwhwYqMYh3_2GGFTAaO1M7nQ")
 ADMIN_ID = 8014418451
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://shohjahon61815-max.github.io/zumi-coin/")
 BANNER_PHOTO = os.getenv("BANNER_PHOTO", "")
@@ -17,6 +19,23 @@ CHANNELS = [
 
 DB_FILE = "zumi_db.json"
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
+
+
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"ZumiCoin bot is running")
+
+    def log_message(self, format, *args):
+        return
+
+
+def start_port_server():
+    port = int(os.getenv("PORT", "10000"))
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
 
 
 def load_db():
@@ -295,4 +314,6 @@ def save_new_promo(message):
     bot.send_message(message.chat.id, f"✅ Promokod saqlandi: <b>{code}</b> → <b>+{coins} Zumi</b>")
 
 
-bot.infinity_polling(skip_pending=True)
+if __name__ == "__main__":
+    start_port_server()
+    bot.infinity_polling(skip_pending=True)
