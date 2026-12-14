@@ -11,14 +11,13 @@
       --bg-mid: #4c576b;
       --bg-bot: #374152;
       --card: rgba(29, 36, 48, 0.92);
-      --card-inner: rgba(41, 50, 66, 0.92);
       --border: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
       --muted: #b0bccf;
       --gold-1: #fff6b3;
       --gold-2: #ffd038;
       --gold-3: #e09112;
-      --gold-4: #8a4b00;
+      --gold-4: #7a3e00;
     }
 
     * {
@@ -34,7 +33,7 @@
       color: var(--text);
       background:
         radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 30%, rgba(255, 208, 56, 0.10), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255, 208, 56, 0.12), transparent 45%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
       padding-bottom: 98px;
       overflow-x: hidden;
@@ -63,16 +62,16 @@
     }
 
     .splash-emblem {
-      width: 148px;
-      height: 148px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(255, 218, 90, 0.25), rgba(20, 24, 32, 0.9));
+      background: radial-gradient(circle at 35% 30%, rgba(255, 218, 90, 0.25), rgba(20, 24, 32, 0.92));
       border: 2px solid rgba(255, 208, 56, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 208, 56, 0.25);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       animation: floatSlow 2.4s ease-in-out infinite;
     }
 
@@ -98,7 +97,6 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 32px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       margin-bottom: 16px;
     }
 
@@ -172,7 +170,6 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 28px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .top-right {
@@ -327,12 +324,6 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease;
-    }
-
-    .btn-dark-pill:active {
-      transform: scale(0.98);
-      background: rgba(255, 255, 255, 0.12);
     }
 
     /* Friend Bonus & Roulette */
@@ -461,11 +452,6 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .btn-white-full:active {
-      transform: scale(0.98);
     }
 
     .btn-spin-ready {
@@ -535,9 +521,6 @@
     }
 
     .task-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
       font-size: 12px;
       color: var(--muted);
       margin-top: 3px;
@@ -561,7 +544,7 @@
       color: #86efac;
     }
 
-    /* Tap Screen */
+    /* Tap Screen with Enhanced 3D Zumi Coin */
     .tap-center {
       display: flex;
       flex-direction: column;
@@ -582,64 +565,80 @@
       gap: 10px;
       font-size: 40px;
       font-weight: 900;
-      margin: 4px 0 18px;
+      margin: 4px 0 14px;
     }
 
     .coin-arena {
       position: relative;
-      width: 268px;
-      height: 268px;
+      width: 282px;
+      height: 282px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px 0 24px;
+      margin: 2px 0 20px;
     }
 
-    .coin-glow {
+    .coin-aura {
       position: absolute;
-      width: 248px;
-      height: 248px;
+      width: 262px;
+      height: 262px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 210, 56, 0.32) 45%, transparent 72%);
-      animation: glowBreath 2.6s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 224, 92, 0.36) 44%, rgba(245, 158, 11, 0.12) 66%, transparent 74%);
+      animation: auraPulse 2.5s ease-in-out infinite;
       pointer-events: none;
     }
 
-    @keyframes glowBreath {
-      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.78; }
       50% { transform: scale(1.06); opacity: 1; }
     }
 
     .big-coin-btn {
       position: relative;
-      width: 238px;
-      height: 238px;
+      width: 248px;
+      height: 248px;
       border-radius: 50%;
       border: none;
       background: transparent;
       padding: 0;
       cursor: pointer;
-      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.48));
-      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+      filter:
+        drop-shadow(0 22px 32px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 24px rgba(255, 208, 56, 0.28));
+      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .big-coin-btn.tap-pop {
-      transform: scale(0.92) rotate(-2deg);
+      transform: scale(0.92) rotate(-2.5deg);
+    }
+
+    .coin-glint {
+      position: absolute;
+      top: 26px;
+      left: 34px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: glintSpin 2.2s ease-in-out infinite;
+    }
+
+    @keyframes glintSpin {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
     }
 
     .tap-ring {
       position: absolute;
-      width: 222px;
-      height: 222px;
+      width: 230px;
+      height: 230px;
       border-radius: 50%;
-      border: 2.5px solid rgba(255, 236, 140, 0.8);
+      border: 2.5px solid rgba(255, 240, 150, 0.85);
       pointer-events: none;
       animation: ringExpand 0.6s ease-out forwards;
     }
 
     @keyframes ringExpand {
       0% { transform: scale(0.88); opacity: 0.95; }
-      100% { transform: scale(1.32); opacity: 0; }
+      100% { transform: scale(1.34); opacity: 0; }
     }
 
     .float-one {
@@ -647,14 +646,14 @@
       font-size: 25px;
       font-weight: 900;
       color: var(--gold-1);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 208, 56, 0.65);
       pointer-events: none;
       animation: floatPlus 0.75s ease-out forwards;
     }
 
     @keyframes floatPlus {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -76px) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(1.22); }
     }
 
     .limit-card {
@@ -692,10 +691,10 @@
       margin-top: 12px;
       font-size: 13px;
       color: #e2e8f0;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    /* Auction / Gifts (1:1 without timers) */
+    /* Auction / Gifts (1:1 without timers + 3D animated items) */
     .gifts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -719,13 +718,41 @@
 
     .gift-art-box {
       position: relative;
-      height: 126px;
-      border-radius: 15px;
+      height: 132px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
       overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.16), 0 10px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .gift-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .gift-float-3d {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+      animation: giftBounce 2.8s ease-in-out infinite;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-card:hover .gift-float-3d,
+    .gift-card:active .gift-float-3d {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2.5deg); }
     }
 
     .winners-badge {
@@ -739,6 +766,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      z-index: 3;
     }
 
     .gift-title {
@@ -969,11 +997,11 @@
 
     .dock-coin-disc {
       position: absolute;
-      top: -22px;
-      width: 56px;
-      height: 56px;
+      top: -24px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 208, 56, 0.35);
       transition: transform 0.14s ease;
     }
 
@@ -1023,11 +1051,15 @@
   <!-- Splash Screen -->
   <div class="splash" id="splashScreen">
     <div class="splash-emblem">
-      <svg viewBox="0 0 240 240" width="126" height="126">
-        <circle cx="120" cy="120" r="112" fill="url(#zRim)" />
-        <circle cx="120" cy="120" r="100" fill="url(#zGold)" />
-        <path d="M82 74 L94 46 L120 63 L146 46 L158 74 Z" fill="#fff4b3" stroke="#854600" stroke-width="3.5" stroke-linejoin="round" />
-        <text x="120" y="144" text-anchor="middle" font-size="50" font-weight="900" fill="#ffd84d" stroke="#6e3800" stroke-width="7" paint-order="stroke fill">Zumi</text>
+      <svg viewBox="0 0 260 260" width="132" height="132">
+        <circle cx="130" cy="130" r="122" fill="url(#zRimOuter)" />
+        <circle cx="130" cy="130" r="112" fill="url(#zRimInner)" />
+        <circle cx="130" cy="130" r="102" fill="url(#zGoldFace)" />
+        <path d="M90 84 L103 48 L130 68 L157 48 L170 84 Z" fill="url(#zGoldFace)" stroke="#693300" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="103" cy="44" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
+        <circle cx="130" cy="64" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
+        <circle cx="157" cy="44" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
+        <text x="130" y="152" text-anchor="middle" font-size="60" font-weight="900" fill="#ffd942" stroke="#633000" stroke-width="8" paint-order="stroke fill">Zumi</text>
       </svg>
     </div>
     <div class="splash-gifts">
@@ -1044,20 +1076,26 @@
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast" id="toast"></div>
 
-  <!-- Shared SVG Gradients -->
+  <!-- Shared 3D Gold Coin Gradients -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <radialGradient id="zGold" cx="32%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#fff8c4" />
-        <stop offset="45%" stop-color="#ffd038" />
-        <stop offset="85%" stop-color="#d97706" />
-        <stop offset="100%" stop-color="#7c3a00" />
-      </radialGradient>
-      <linearGradient id="zRim" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff2a6" />
-        <stop offset="50%" stop-color="#f59e0b" />
-        <stop offset="100%" stop-color="#78350f" />
+      <linearGradient id="zRimOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff5a8" />
+        <stop offset="35%" stop-color="#f7c52b" />
+        <stop offset="75%" stop-color="#c47406" />
+        <stop offset="100%" stop-color="#6e3800" />
       </linearGradient>
+      <linearGradient id="zRimInner" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#8a4700" />
+        <stop offset="50%" stop-color="#f5b820" />
+        <stop offset="100%" stop-color="#fff4a3" />
+      </linearGradient>
+      <radialGradient id="zGoldFace" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff8c2" />
+        <stop offset="42%" stop-color="#ffd236" />
+        <stop offset="82%" stop-color="#d97a06" />
+        <stop offset="100%" stop-color="#7a3c00" />
+      </radialGradient>
     </defs>
   </svg>
 
@@ -1067,10 +1105,10 @@
       <div class="page-heading" id="topHeading" style="display:none;">Auksion</div>
       <div class="top-right" id="topRightGroup">
         <div class="bal-chip" id="balChip">
-          <svg width="22" height="22" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+          <svg width="24" height="24" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRimOuter)" />
+            <circle cx="32" cy="32" r="25" fill="url(#zGoldFace)" />
+            <text x="32" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
           </svg>
           <span id="topBalText">100</span>
         </div>
@@ -1124,7 +1162,6 @@
           Har bir do'st (5 ta vazifa bajargach) — bonusingizga <b style="color:#fff">+10 000 so'm</b>. Bonus faqat baraban uchun.
         </div>
 
-        <!-- Roulette Strip -->
         <div class="roulette-frame">
           <div class="roulette-needle"></div>
           <div class="roulette-track" id="rouletteTrack"></div>
@@ -1161,36 +1198,46 @@
       <div class="tap-center">
         <div class="bal-cap">BALANS</div>
         <div class="bal-huge">
-          <svg width="36" height="36" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+          <svg width="38" height="38" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRimOuter)" />
+            <circle cx="32" cy="32" r="25" fill="url(#zGoldFace)" />
+            <text x="32" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
           </svg>
           <span id="centerBalText">100</span>
         </div>
 
         <div class="coin-arena" id="coinArena">
-          <div class="coin-glow"></div>
+          <div class="coin-aura"></div>
+          <div class="coin-glint">✨</div>
           <button class="big-coin-btn" id="tapCoinBtn" aria-label="Zumi Coin">
-            <svg viewBox="0 0 260 260" width="100%" height="100%">
-              <circle cx="130" cy="130" r="122" fill="url(#zRim)" />
-              <circle cx="130" cy="130" r="110" fill="url(#zGold)" />
-              <circle cx="130" cy="130" r="98" fill="none" stroke="rgba(130, 70, 0, 0.45)" stroke-width="3" />
-              <!-- Crown -->
-              <path d="M92 84 L104 52 L130 71 L156 52 L168 84 Z" fill="#ffd94a" stroke="#7d4100" stroke-width="4" stroke-linejoin="round" />
-              <circle cx="104" cy="49" r="4" fill="#fff6b3" />
-              <circle cx="130" cy="67" r="4" fill="#fff6b3" />
-              <circle cx="156" cy="49" r="4" fill="#fff6b3" />
-              <!-- 4-point stars -->
-              <path d="M68 86 L72 95 L81 99 L72 103 L68 112 L64 103 L55 99 L64 95 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
-              <path d="M192 86 L196 95 L205 99 L196 103 L192 112 L188 103 L179 99 L188 95 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
-              <path d="M74 166 L77 173 L84 176 L77 179 L74 186 L71 179 L64 176 L71 173 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
-              <path d="M180 174 L185 184 L195 189 L185 194 L180 204 L175 194 L165 189 L175 184 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
-              <!-- Embossed Zumi Text -->
-              <text x="130" y="154" text-anchor="middle" font-size="64" font-weight="900" letter-spacing="-1" fill="#ffd84d" stroke="#6e3800" stroke-width="8" paint-order="stroke fill">Zumi</text>
-              <!-- Shine highlights -->
-              <ellipse cx="78" cy="64" rx="22" ry="9" transform="rotate(-35 78 64)" fill="#ffffff" opacity="0.55" />
-              <ellipse cx="182" cy="196" rx="18" ry="7" transform="rotate(-35 182 196)" fill="#ffffff" opacity="0.4" />
+            <svg viewBox="0 0 280 280" width="100%" height="100%">
+              <!-- 3D Edge & Bevels -->
+              <circle cx="140" cy="140" r="132" fill="url(#zRimOuter)" />
+              <circle cx="140" cy="140" r="123" fill="#703600" />
+              <circle cx="140" cy="140" r="119" fill="url(#zRimInner)" />
+              <circle cx="140" cy="140" r="111" fill="url(#zGoldFace)" />
+              <circle cx="140" cy="140" r="103" fill="none" stroke="rgba(110, 52, 0, 0.42)" stroke-width="3" />
+
+              <!-- Royal Crown -->
+              <path d="M96 92 L110 54 L140 76 L170 54 L184 92 Z" fill="url(#zGoldFace)" stroke="#633000" stroke-width="5" stroke-linejoin="round" />
+              <path d="M101 88 L112 60 L140 80 L168 60 L179 88 Z" fill="none" stroke="#fff7b2" stroke-width="2" />
+              <circle cx="110" cy="50" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
+              <circle cx="140" cy="70" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
+              <circle cx="170" cy="50" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
+
+              <!-- 4-Point Sparkle Stars -->
+              <path d="M72 86 L76.5 96 L87 100.5 L76.5 105 L72 115 L67.5 105 L57 100.5 L67.5 96 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
+              <path d="M208 86 L212.5 96 L223 100.5 L212.5 105 L208 115 L203.5 105 L193 100.5 L203.5 96 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
+              <path d="M78 176 L81.5 184 L89.5 187.5 L81.5 191 L78 199 L74.5 191 L66.5 187.5 L74.5 184 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
+              <path d="M192 184 L197.5 196 L209.5 201.5 L197.5 207 L192 219 L186.5 207 L174.5 201.5 L186.5 196 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
+
+              <!-- Bold Embossed Zumi Wordmark -->
+              <text x="140" y="164" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="-1" fill="#ffd942" stroke="#5e2d00" stroke-width="9" paint-order="stroke fill">Zumi</text>
+              <text x="140" y="162.5" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="-1" fill="none" stroke="#fff7b2" stroke-width="1.4" opacity="0.65">Zumi</text>
+
+              <!-- Metallic Gloss Highlights -->
+              <ellipse cx="82" cy="68" rx="24" ry="9" transform="rotate(-35 82 68)" fill="#ffffff" opacity="0.58" />
+              <ellipse cx="198" cy="212" rx="20" ry="8" transform="rotate(-35 198 212)" fill="#ffffff" opacity="0.38" />
             </svg>
           </button>
         </div>
@@ -1209,7 +1256,7 @@
       </div>
     </section>
 
-    <!-- 4. AUKSION / SOVG'ALAR (TAYMERSIZ 1:1) -->
+    <!-- 4. AUKSION / SOVG'ALAR (TAYMERSIZ 1:1 + 3D ANIMATSIYA) -->
     <section id="view-auction" class="view">
       <div class="sub-txt" style="margin-bottom:10px;color:#e2e8f0;">
         Eng ko'p tikkanlar sovg'ani oladi. Yutqazsangiz — tangalar to'liq qaytadi.
@@ -1236,9 +1283,9 @@
       <div class="prof-btn gold-tint" onclick="openSubView('buy')">
         <span style="display:flex;align-items:center;gap:10px;">
           <svg width="24" height="24" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+            <circle cx="32" cy="32" r="30" fill="url(#zRimOuter)" />
+            <circle cx="32" cy="32" r="25" fill="url(#zGoldFace)" />
+            <text x="32" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
           </svg>
           Pullik bo'lim
         </span>
@@ -1287,11 +1334,11 @@
     </button>
     <div class="dock-mid" id="dockMidBtn" onclick="openTab('tap')">
       <div class="dock-coin-disc">
-        <svg viewBox="0 0 64 64" width="100%" height="100%">
-          <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-          <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-          <path d="M22 20 L25 13 L32 18 L39 13 L42 20 Z" fill="#fff3a8" stroke="#7d4100" stroke-width="1.5" />
-          <text x="32" y="40" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd84d" stroke="#6e3800" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
+        <svg viewBox="0 0 68 68" width="100%" height="100%">
+          <circle cx="34" cy="34" r="32" fill="url(#zRimOuter)" />
+          <circle cx="34" cy="34" r="27" fill="url(#zGoldFace)" />
+          <path d="M22 22 L26 13 L34 19 L42 13 L46 22 Z" fill="url(#zGoldFace)" stroke="#633000" stroke-width="2.2" stroke-linejoin="round" />
+          <text x="34" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="3" paint-order="stroke fill">Zumi</text>
         </svg>
       </div>
       <span>Tanga</span>
@@ -1313,12 +1360,10 @@
       tg.expand();
     }
 
-    // Hide splash after load animation
     setTimeout(() => {
       document.getElementById("splashScreen").classList.add("hide");
     }, 1350);
 
-    // Ambient premium sparkles
     (function createSparks() {
       const box = document.getElementById("ambientLayer");
       const icons = ["✨", "🪙", "👑", "💎", "⭐"];
@@ -1371,68 +1416,155 @@
       c.classList.add("bump");
     }
 
-    // Premium Vector/3D Gift Artworks
+    function smallZumiBadge(size = 18) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="url(#zRimOuter)" />
+        <circle cx="32" cy="32" r="25" fill="url(#zGoldFace)" />
+        <text x="32" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd942" stroke="#5e2d00" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
+      </svg>`;
+    }
+
     function giftSvg(type) {
       if (type === "lollipop") {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          <rect x="46" y="54" width="8" height="36" rx="4" fill="#cbd5e1" />
-          <circle cx="50" cy="40" r="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="4" />
-          <path d="M50 40 L50 12 A28 28 0 0 1 74 26 Z" fill="#e0e7ff" />
-          <path d="M50 40 L74 54 A28 28 0 0 1 50 68 Z" fill="#e0e7ff" />
-          <path d="M50 40 L26 54 A28 28 0 0 1 26 26 Z" fill="#e0e7ff" />
-        </svg>`;
+        return `
+          <div class="gift-pattern"></div>
+          <div class="gift-float-3d">
+            <svg viewBox="0 0 120 120" width="92" height="92">
+              <defs>
+                <radialGradient id="lolliGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#818cf8" />
+                  <stop offset="65%" stop-color="#3730a3" />
+                  <stop offset="100%" stop-color="#1e1b4b" />
+                </radialGradient>
+              </defs>
+              <rect x="55" y="64" width="10" height="44" rx="5" fill="#e2e8f0" />
+              <circle cx="60" cy="48" r="34" fill="url(#lolliGrad)" stroke="#17153b" stroke-width="4" />
+              <path d="M60 48 L60 14 A34 34 0 0 1 89 31 Z" fill="#f8fafc" />
+              <path d="M60 48 L89 65 A34 34 0 0 1 60 82 Z" fill="#f8fafc" />
+              <path d="M60 48 L31 65 A34 34 0 0 1 31 31 Z" fill="#f8fafc" />
+              <circle cx="60" cy="48" r="9" fill="#facc15" stroke="#854d0e" stroke-width="2" />
+              <ellipse cx="44" cy="28" rx="10" ry="5" transform="rotate(-30 44 28)" fill="#ffffff" opacity="0.45" />
+            </svg>
+          </div>
+        `;
       }
+
       if (type === "heart") {
-        return `<svg viewBox="0 0 100 100" width="78" height="78">
-          <path d="M50 84 C20 64, 12 42, 26 26 C37 15, 48 24, 50 32 C52 24, 63 15, 74 26 C88 42, 80 64, 50 84 Z" fill="#ec4899" />
-          <path d="M18 44 Q50 56 82 44 L78 55 Q50 66 22 55 Z" fill="#facc15" />
-          <circle cx="50" cy="52" r="8" fill="#fde047" />
-        </svg>`;
+        return `
+          <div class="gift-pattern"></div>
+          <div class="gift-float-3d">
+            <svg viewBox="0 0 120 120" width="94" height="94">
+              <defs>
+                <radialGradient id="heartGrad" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#ff85c0" />
+                  <stop offset="60%" stop-color="#ec4899" />
+                  <stop offset="100%" stop-color="#9d174d" />
+                </radialGradient>
+                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="50%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </linearGradient>
+              </defs>
+              <path d="M60 100 C24 76, 14 48, 30 30 C43 16, 56 26, 60 36 C64 26, 77 16, 90 30 C106 48, 96 76, 60 100 Z" fill="url(#heartGrad)" />
+              <path d="M20 50 Q60 64 100 50 L96 64 Q60 77 24 64 Z" fill="url(#ribbonGrad)" stroke="#854d0e" stroke-width="1.5" />
+              <circle cx="60" cy="60" r="10" fill="#fef08a" stroke="#a16207" stroke-width="2" />
+              <ellipse cx="38" cy="36" rx="10" ry="5" transform="rotate(-25 38 36)" fill="#ffffff" opacity="0.5" />
+            </svg>
+          </div>
+        `;
       }
+
       if (type === "bear") {
-        return `<svg viewBox="0 0 100 100" width="78" height="78">
-          <circle cx="30" cy="26" r="11" fill="#9a6b3b" />
-          <circle cx="70" cy="26" r="11" fill="#9a6b3b" />
-          <circle cx="50" cy="40" r="23" fill="#b07d48" />
-          <ellipse cx="50" cy="70" rx="22" ry="20" fill="#b07d48" />
-          <ellipse cx="50" cy="45" rx="10" ry="7" fill="#e6c39c" />
-          <circle cx="42" cy="36" r="2.8" fill="#1f1409" />
-          <circle cx="58" cy="36" r="2.8" fill="#1f1409" />
-          <circle cx="50" cy="42" r="3.2" fill="#1f1409" />
-        </svg>`;
+        return `
+          <div class="gift-pattern"></div>
+          <div class="gift-float-3d">
+            <svg viewBox="0 0 120 120" width="94" height="94">
+              <defs>
+                <radialGradient id="furGrad" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#d49b62" />
+                  <stop offset="70%" stop-color="#9c6634" />
+                  <stop offset="100%" stop-color="#693f18" />
+                </radialGradient>
+              </defs>
+              <circle cx="34" cy="30" r="14" fill="url(#furGrad)" />
+              <circle cx="86" cy="30" r="14" fill="url(#furGrad)" />
+              <circle cx="34" cy="30" r="7" fill="#e8c39e" opacity="0.7" />
+              <circle cx="86" cy="30" r="7" fill="#e8c39e" opacity="0.7" />
+              <ellipse cx="60" cy="84" rx="28" ry="24" fill="url(#furGrad)" />
+              <circle cx="60" cy="48" r="28" fill="url(#furGrad)" />
+              <ellipse cx="28" cy="76" rx="10" ry="7" transform="rotate(-20 28 76)" fill="url(#furGrad)" />
+              <ellipse cx="92" cy="76" rx="10" ry="7" transform="rotate(20 92 76)" fill="url(#furGrad)" />
+              <ellipse cx="60" cy="54" rx="13" ry="9" fill="#f3d5b5" />
+              <circle cx="49" cy="43" r="4" fill="#1e1206" />
+              <circle cx="71" cy="43" r="4" fill="#1e1206" />
+              <circle cx="48" cy="41.5" r="1.4" fill="#ffffff" />
+              <circle cx="70" cy="41.5" r="1.4" fill="#ffffff" />
+              <ellipse cx="60" cy="51" rx="5" ry="3.5" fill="#2c1807" />
+              <path d="M54 58 Q60 63 66 58" stroke="#2c1807" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+        `;
       }
+
       if (type === "premium") {
-        return `<svg viewBox="0 0 100 100" width="78" height="78">
-          <rect x="24" y="48" width="52" height="36" rx="7" fill="#22c55e" />
-          <rect x="46" y="48" width="8" height="36" fill="#facc15" />
-          <polygon points="50,14 58,32 78,34 63,46 68,64 50,54 32,64 37,46 22,34 42,32" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
-        </svg>`;
+        return `
+          <div class="gift-pattern"></div>
+          <div class="gift-float-3d">
+            <svg viewBox="0 0 120 120" width="96" height="96">
+              <defs>
+                <linearGradient id="boxGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4ade80" />
+                  <stop offset="100%" stop-color="#15803d" />
+                </linearGradient>
+                <linearGradient id="starGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="100%" stop-color="#eab308" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="30" r="8" fill="#f43f5e" />
+              <circle cx="90" cy="32" r="8" fill="#38bdf8" />
+              <circle cx="26" cy="54" r="6" fill="#facc15" />
+              <polygon points="60,12 69,32 91,35 75,49 79,71 60,60 41,71 45,49 29,35 51,32" fill="url(#starGold)" stroke="#a16207" stroke-width="2.5" />
+              <rect x="28" y="64" width="64" height="40" rx="8" fill="url(#boxGreen)" />
+              <rect x="55" y="64" width="10" height="40" fill="#fde047" />
+              <rect x="24" y="58" width="72" height="12" rx="5" fill="#22c55e" stroke="#166534" stroke-width="1.5" />
+            </svg>
+          </div>
+        `;
       }
+
       if (type === "cap") {
-        return `<svg viewBox="0 0 100 100" width="74" height="74">
-          <path d="M24 56 C24 34, 72 34, 72 56 Z" fill="#4b5563" />
-          <path d="M46 56 L86 60 C82 68, 54 68, 42 62 Z" fill="#374151" />
-        </svg>`;
+        return `
+          <div class="gift-pattern"></div>
+          <div class="gift-float-3d">
+            <svg viewBox="0 0 120 120" width="92" height="92">
+              <path d="M26 68 C26 36, 86 36, 86 68 Z" fill="#64748b" stroke="#1e293b" stroke-width="3" />
+              <path d="M54 68 L104 74 C98 84, 62 84, 48 75 Z" fill="#475569" stroke="#1e293b" stroke-width="3" />
+              <ellipse cx="48" cy="48" rx="12" ry="5" transform="rotate(-25 48 48)" fill="#ffffff" opacity="0.35" />
+            </svg>
+          </div>
+        `;
       }
-      if (type === "peach") {
-        return `<svg viewBox="0 0 100 100" width="74" height="74">
-          <circle cx="50" cy="54" r="25" fill="#f59e0b" />
-          <path d="M26 50 Q50 60 74 50" stroke="#78350f" stroke-width="4" fill="none" />
-          <path d="M50 28 C58 16, 70 20, 62 30 Z" fill="#22c55e" />
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 100 100" width="74" height="74">
-        <rect x="38" y="14" width="24" height="72" rx="6" fill="#94a3b8" />
-        <circle cx="50" cy="50" r="22" fill="#f8fafc" stroke="#475569" stroke-width="4" />
-        <line x1="50" y1="50" x2="50" y2="38" stroke="#0f172a" stroke-width="3" />
-        <line x1="50" y1="50" x2="60" y2="50" stroke="#0f172a" stroke-width="3" />
-      </svg>`;
+
+      return `
+        <div class="gift-pattern"></div>
+        <div class="gift-float-3d">
+          <svg viewBox="0 0 120 120" width="92" height="92">
+            <rect x="46" y="14" width="28" height="92" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5" />
+            <circle cx="60" cy="60" r="26" fill="#f8fafc" stroke="#334155" stroke-width="5" />
+            <line x1="60" y1="60" x2="60" y2="44" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="60" y1="60" x2="73" y2="60" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="3.5" fill="#0f172a" />
+          </svg>
+        </div>
+      `;
     }
 
     const rouletteItems = [
       { name: "Plush Pepe", bg: "#2b3240", art: "🐸", prizeCoins: 1500 },
       { name: "Durov's Cap", bg: "#3f7a53", art: giftSvg("cap"), prizeCoins: 2500 },
-      { name: "Precious Peach", bg: "#2f6294", art: giftSvg("peach"), prizeCoins: 3000 },
+      { name: "Precious Peach", bg: "#2f6294", art: "🍑", prizeCoins: 3000 },
       { name: "Swiss Watch", bg: "#379675", art: giftSvg("watch"), prizeCoins: 5000 },
       { name: "Premium", bg: "#593b8c", art: giftSvg("premium"), prizeCoins: 10000 }
     ];
@@ -1503,11 +1635,7 @@
           </div>
           <div class="gift-title">${it.name}</div>
           <div class="gift-cost">
-            <svg width="18" height="18" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-              <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-              <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
-            </svg>
+            ${smallZumiBadge(18)}
             <span>${fmt(it.price)}</span>
           </div>
         </div>
@@ -1519,11 +1647,7 @@
       grid.innerHTML = coinPacks.map(p => `
         <div class="pack-card ${p.full ? "full" : ""}">
           ${p.bonus ? `<span class="bonus-tag">${p.bonus}</span>` : ""}
-          <svg width="46" height="46" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
-            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
-            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
-          </svg>
+          ${smallZumiBadge(48)}
           <div class="pack-amount">${fmt(p.coins)}</div>
           <div class="pack-unit">ZUMI</div>
           <button class="pack-buy-btn" onclick="buyPack(${p.coins}, '${p.som}')">${p.som}</button>
@@ -1588,7 +1712,6 @@
       document.getElementById("topRightGroup").style.display = "none";
     }
 
-    // Tap Coin Action
     const tapBtn = document.getElementById("tapCoinBtn");
     tapBtn.addEventListener("click", (e) => {
       if (state.tapped >= DAILY_MAX) {
@@ -1628,7 +1751,6 @@
       setTimeout(() => ring.remove(), 600);
     });
 
-    // Invite friend -> adds 10 000 so'm and unlocks wheel spin
     function inviteFriend() {
       state.bonusSom += 10000;
       persist();
@@ -1654,8 +1776,8 @@
 
       const track = document.getElementById("rouletteTrack");
       const winIdx = Math.floor(Math.random() * rouletteItems.length);
-      const targetSlot = 10 + winIdx; // lands in 3rd cycle
-      const stepPx = 106; // 96px card + 10px gap
+      const targetSlot = 10 + winIdx;
+      const stepPx = 106;
 
       track.style.transition = "none";
       track.style.transform = "translateX(0px)";
