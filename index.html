@@ -17,7 +17,6 @@
       --gold-1: #fff6b3;
       --gold-2: #ffd038;
       --gold-3: #e09112;
-      --gold-4: #7a3e00;
     }
 
     * {
@@ -126,7 +125,6 @@
       color: #9ca3af;
     }
 
-    /* Ambient floating sparkles */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -157,7 +155,7 @@
       padding: 12px 14px 20px;
     }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       display: flex;
       align-items: center;
@@ -218,7 +216,6 @@
       object-fit: cover;
     }
 
-    /* Cards */
     .card {
       position: relative;
       background: var(--card);
@@ -236,23 +233,6 @@
       color: #d6dfed;
       text-transform: uppercase;
       margin: 16px 4px 8px;
-    }
-
-    /* 30-day Gift Box */
-    .gift-hero {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .purple-gift-box {
-      width: 82px;
-      height: 82px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: floatSlow 3s ease-in-out infinite;
     }
 
     @keyframes floatSlow {
@@ -282,6 +262,23 @@
       line-height: 1.35;
     }
 
+    /* Home */
+    .gift-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .purple-gift-box {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
     .mini-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -295,22 +292,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mini-tile::after {
-      content: "";
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 0;
-      height: 2px;
-      border-radius: 2px;
-      background: rgba(255, 208, 56, 0.7);
     }
 
     .btn-dark-pill {
@@ -326,7 +310,6 @@
       cursor: pointer;
     }
 
-    /* Friend Bonus & Roulette */
     .bonus-top {
       display: flex;
       align-items: flex-start;
@@ -369,29 +352,8 @@
       width: 3px;
       transform: translateX(-50%);
       background: linear-gradient(180deg, #fff099, #eab308, #fff099);
-      box-shadow: 0 0 12px rgba(255, 208, 56, 0.9);
       z-index: 4;
       pointer-events: none;
-    }
-
-    .roulette-needle::before,
-    .roulette-needle::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-    }
-
-    .roulette-needle::before {
-      top: 0;
-      border-top: 8px solid #fde047;
-    }
-
-    .roulette-needle::after {
-      bottom: 0;
-      border-bottom: 8px solid #fde047;
     }
 
     .roulette-track {
@@ -409,18 +371,6 @@
       border-radius: 14px;
       padding: 8px 6px;
       text-align: center;
-      position: relative;
-    }
-
-    .r-item::after {
-      content: "";
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 0;
-      height: 2.5px;
-      border-radius: 3px;
-      background: #f59e0b;
     }
 
     .r-art {
@@ -431,6 +381,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 28px;
     }
 
     .r-name {
@@ -465,7 +416,6 @@
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
       animation: pulseReady 1.6s ease-in-out infinite;
     }
 
@@ -492,9 +442,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .task-row:last-child {
-      border-bottom: none;
-    }
+    .task-row:last-child { border-bottom: none; }
 
     .task-left {
       display: flex;
@@ -507,7 +455,6 @@
       height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -515,17 +462,8 @@
       flex-shrink: 0;
     }
 
-    .task-name {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .task-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-      font-weight: 700;
-    }
+    .task-name { font-size: 14px; font-weight: 700; }
+    .task-meta { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 700; }
 
     .btn-task-pill {
       background: #f1f5f9;
@@ -544,7 +482,7 @@
       color: #86efac;
     }
 
-    /* Tap Screen with Enhanced 3D Zumi Coin */
+    /* Tap Screen */
     .tap-center {
       display: flex;
       flex-direction: column;
@@ -602,29 +540,11 @@
       background: transparent;
       padding: 0;
       cursor: pointer;
-      filter:
-        drop-shadow(0 22px 32px rgba(0, 0, 0, 0.55))
-        drop-shadow(0 0 24px rgba(255, 208, 56, 0.28));
+      filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 24px rgba(255, 208, 56, 0.28));
       transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .big-coin-btn.tap-pop {
-      transform: scale(0.92) rotate(-2.5deg);
-    }
-
-    .coin-glint {
-      position: absolute;
-      top: 26px;
-      left: 34px;
-      font-size: 24px;
-      pointer-events: none;
-      animation: glintSpin 2.2s ease-in-out infinite;
-    }
-
-    @keyframes glintSpin {
-      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.65; }
-      50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
-    }
+    .big-coin-btn.tap-pop { transform: scale(0.92) rotate(-2.5deg); }
 
     .tap-ring {
       position: absolute;
@@ -646,7 +566,7 @@
       font-size: 25px;
       font-weight: 900;
       color: var(--gold-1);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 208, 56, 0.65);
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
       pointer-events: none;
       animation: floatPlus 0.75s ease-out forwards;
     }
@@ -694,101 +614,190 @@
       opacity: 0.92;
     }
 
-    /* Auction / Gifts (1:1 without timers + 3D animated items) */
-    .gifts-grid {
+    /* Games Lobby (Shashka & Shaxmat) */
+    .game-select-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 10px;
     }
 
-    .gift-card {
+    .game-mode-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid transparent;
       border-radius: 20px;
-      padding: 12px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .gift-card:active {
-      transform: scale(0.97);
+    .game-mode-card.selected {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 22px rgba(255, 208, 56, 0.25);
+      transform: translateY(-2px);
     }
 
-    .gift-art-box {
-      position: relative;
-      height: 132px;
-      border-radius: 16px;
+    .game-3d-badge {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
-      overflow: hidden;
-      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.16), 0 10px 20px rgba(0, 0, 0, 0.35);
+      font-size: 42px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), inset 0 2px 8px rgba(255, 255, 255, 0.22);
+      animation: floatSlow 2.7s ease-in-out infinite;
     }
 
-    .gift-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.16;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1.2px, transparent 1.2px);
-      background-size: 16px 16px;
-      pointer-events: none;
+    .stake-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
     }
 
-    .gift-float-3d {
-      position: relative;
-      z-index: 2;
-      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
-      animation: giftBounce 2.8s ease-in-out infinite;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .gift-card:hover .gift-float-3d,
-    .gift-card:active .gift-float-3d {
-      transform: scale(1.1) rotate(-4deg);
-    }
-
-    @keyframes giftBounce {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2.5deg); }
-    }
-
-    .winners-badge {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      z-index: 3;
-    }
-
-    .gift-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .gift-cost {
-      display: inline-flex;
+    .stake-btn {
+      background: rgba(42, 52, 69, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 6px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .stake-btn.active {
+      background: linear-gradient(180deg, rgba(255, 208, 56, 0.24), rgba(224, 145, 18, 0.16));
+      border-color: var(--gold-2);
+      color: #fff6b3;
+      transform: scale(1.03);
+    }
+
+    .stake-win-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .btn-play-gold {
+      width: 100%;
+      margin-top: 14px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      color: #241200;
+      border: none;
+      border-radius: 16px;
+      padding: 15px;
       font-size: 15px;
       font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Matchmaking & Active Board */
+    .match-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(20, 26, 36, 0.92);
+      border: 1px solid rgba(255, 208, 56, 0.25);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+
+    .board-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 396px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid #8c5a2b;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      font-size: clamp(22px, 6.2vw, 32px);
+    }
+
+    .sq.light { background: #eed9b7; color: #1e293b; }
+    .sq.dark { background: #6b4423; color: #f8fafc; }
+
+    .sq.selected {
+      box-shadow: inset 0 0 0 3.5px #38bdf8;
+      background: #2b5b84;
+    }
+
+    .sq.hint::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.85);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.95);
+    }
+
+    .checker-piece {
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+
+    .checker-piece.white-p {
+      background: radial-gradient(circle at 35% 30%, #ffffff, #cbd5e1);
+      color: #0f172a;
+      border: 2px solid #94a3b8;
+    }
+
+    .checker-piece.black-p {
+      background: radial-gradient(circle at 35% 30%, #475569, #0f172a);
+      color: #fde047;
+      border: 2px solid #1e293b;
+    }
+
+    .board-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-ghost-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     /* Profile & Subpages */
-    .profile-head {
-      text-align: center;
-      padding: 10px 0 18px;
-    }
+    .profile-head { text-align: center; padding: 10px 0 18px; }
 
     .profile-pic {
       width: 82px;
@@ -803,15 +812,10 @@
       align-items: center;
       justify-content: center;
       border: 2.5px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
       overflow: hidden;
     }
 
-    .profile-pic img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
 
     .prof-btn {
       display: flex;
@@ -861,9 +865,7 @@
       text-align: center;
     }
 
-    .pack-card.full {
-      grid-column: 1 / -1;
-    }
+    .pack-card.full { grid-column: 1 / -1; }
 
     .bonus-tag {
       position: absolute;
@@ -877,19 +879,8 @@
       border-radius: 999px;
     }
 
-    .pack-amount {
-      font-size: 24px;
-      font-weight: 900;
-      margin-top: 6px;
-    }
-
-    .pack-unit {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .pack-amount { font-size: 24px; font-weight: 900; margin-top: 6px; }
+    .pack-unit { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
 
     .pack-buy-btn {
       width: 100%;
@@ -903,11 +894,7 @@
       cursor: pointer;
     }
 
-    .promo-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .promo-box { display: flex; gap: 8px; margin-top: 14px; }
 
     .promo-input {
       flex: 1;
@@ -968,7 +955,6 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
     }
 
     .dock-btn.active {
@@ -991,9 +977,7 @@
       font-weight: 700;
     }
 
-    .dock-mid.active {
-      color: #fff;
-    }
+    .dock-mid.active { color: #fff; }
 
     .dock-coin-disc {
       position: absolute;
@@ -1002,21 +986,10 @@
       height: 60px;
       border-radius: 50%;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 208, 56, 0.35);
-      transition: transform 0.14s ease;
     }
 
-    .dock-mid:active .dock-coin-disc {
-      transform: scale(0.92);
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-      animation: fadeSlide 0.24s ease-out;
-    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeSlide 0.22s ease-out; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -1042,13 +1015,11 @@
       text-align: center;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <!-- Splash Screen -->
+  <!-- Splash -->
   <div class="splash" id="splashScreen">
     <div class="splash-emblem">
       <svg viewBox="0 0 260 260" width="132" height="132">
@@ -1056,27 +1027,24 @@
         <circle cx="130" cy="130" r="112" fill="url(#zRimInner)" />
         <circle cx="130" cy="130" r="102" fill="url(#zGoldFace)" />
         <path d="M90 84 L103 48 L130 68 L157 48 L170 84 Z" fill="url(#zGoldFace)" stroke="#693300" stroke-width="5" stroke-linejoin="round" />
-        <circle cx="103" cy="44" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
-        <circle cx="130" cy="64" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
-        <circle cx="157" cy="44" r="4.5" fill="#fff8c4" stroke="#693300" stroke-width="2" />
         <text x="130" y="152" text-anchor="middle" font-size="60" font-weight="900" fill="#ffd942" stroke="#633000" stroke-width="8" paint-order="stroke fill">Zumi</text>
       </svg>
     </div>
     <div class="splash-gifts">
-      <div class="splash-dot" style="background:#2d3748">🐸</div>
-      <div class="splash-dot" style="background:#3d7a52">🧢</div>
-      <div class="splash-dot" style="background:#2f6396">🍑</div>
-      <div class="splash-dot" style="background:#389675">⌚</div>
+      <div class="splash-dot" style="background:#2d3748">♟️</div>
+      <div class="splash-dot" style="background:#3d7a52">⚪</div>
+      <div class="splash-dot" style="background:#2f6396">⚫</div>
+      <div class="splash-dot" style="background:#389675">👑</div>
     </div>
     <div class="splash-title">ZumiCoin</div>
     <div class="splash-bar"><div class="splash-fill"></div></div>
-    <div class="splash-sub">Sovg'alar yuklanmoqda...</div>
+    <div class="splash-sub">O'yinlar yuklanmoqda...</div>
   </div>
 
   <div class="ambient-layer" id="ambientLayer"></div>
   <div class="toast" id="toast"></div>
 
-  <!-- Shared 3D Gold Coin Gradients -->
+  <!-- Shared 3D Gold Gradients -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="zRimOuter" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1100,9 +1068,8 @@
   </svg>
 
   <div class="app">
-    <!-- Top Header -->
     <div class="topbar">
-      <div class="page-heading" id="topHeading" style="display:none;">Auksion</div>
+      <div class="page-heading" id="topHeading" style="display:none;">O'yinlar</div>
       <div class="top-right" id="topRightGroup">
         <div class="bal-chip" id="balChip">
           <svg width="24" height="24" viewBox="0 0 64 64">
@@ -1130,22 +1097,22 @@
             </svg>
           </div>
           <div>
-            <div class="kicker">30-KUN SOVG'A QUTISI</div>
-            <div class="serif-big">Yana 30 kun</div>
-            <div class="sub-txt">11 xil yutuqdan biri sizniki bo'ladi</div>
+            <div class="kicker">SHASHKA & SHAXMAT ARENASI</div>
+            <div class="serif-big">1.5x Yutuq</div>
+            <div class="sub-txt">200 dan 10 000 gacha Zumi tikib g'alaba qiling</div>
           </div>
         </div>
 
         <div class="mini-strip">
-          <div class="mini-tile" style="background:#3a9978">⌚</div>
-          <div class="mini-tile" style="background:#418258">🧢</div>
-          <div class="mini-tile" style="background:#464e63">🎁</div>
-          <div class="mini-tile" style="background:#389c7b">🔮</div>
-          <div class="mini-tile" style="background:#4b6cb7">🔔</div>
-          <div class="mini-tile" style="background:rgba(255,255,255,0.06)">+6</div>
+          <div class="mini-tile" style="background:#3a9978">⚪</div>
+          <div class="mini-tile" style="background:#418258">⚫</div>
+          <div class="mini-tile" style="background:#464e63">♟️</div>
+          <div class="mini-tile" style="background:#389c7b">♞</div>
+          <div class="mini-tile" style="background:#4b6cb7">♛</div>
+          <div class="mini-tile" style="background:rgba(255,208,56,0.18)">1.5x</div>
         </div>
 
-        <button class="btn-dark-pill" onclick="openTab('auction')">Bepul sovg'a olish &nbsp;&gt;</button>
+        <button class="btn-dark-pill" onclick="openTab('games')">O'yinlarga o'tish &nbsp;&gt;</button>
       </div>
 
       <div class="section-cap">DO'ST BONUSI</div>
@@ -1159,7 +1126,7 @@
         </div>
 
         <div class="sub-txt" style="margin-top:8px;">
-          Har bir do'st (5 ta vazifa bajargach) — bonusingizga <b style="color:#fff">+10 000 so'm</b>. Bonus faqat baraban uchun.
+          Har bir do'st (5 ta vazifa bajargach) — bonusingizga <b style="color:#fff">+10 000 so'm</b>. Bonus baraban uchun.
         </div>
 
         <div class="roulette-frame">
@@ -1208,34 +1175,22 @@
 
         <div class="coin-arena" id="coinArena">
           <div class="coin-aura"></div>
-          <div class="coin-glint">✨</div>
           <button class="big-coin-btn" id="tapCoinBtn" aria-label="Zumi Coin">
             <svg viewBox="0 0 280 280" width="100%" height="100%">
-              <!-- 3D Edge & Bevels -->
               <circle cx="140" cy="140" r="132" fill="url(#zRimOuter)" />
               <circle cx="140" cy="140" r="123" fill="#703600" />
               <circle cx="140" cy="140" r="119" fill="url(#zRimInner)" />
               <circle cx="140" cy="140" r="111" fill="url(#zGoldFace)" />
               <circle cx="140" cy="140" r="103" fill="none" stroke="rgba(110, 52, 0, 0.42)" stroke-width="3" />
-
-              <!-- Royal Crown -->
               <path d="M96 92 L110 54 L140 76 L170 54 L184 92 Z" fill="url(#zGoldFace)" stroke="#633000" stroke-width="5" stroke-linejoin="round" />
-              <path d="M101 88 L112 60 L140 80 L168 60 L179 88 Z" fill="none" stroke="#fff7b2" stroke-width="2" />
               <circle cx="110" cy="50" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
               <circle cx="140" cy="70" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
               <circle cx="170" cy="50" r="5" fill="#fff8c4" stroke="#633000" stroke-width="2.2" />
-
-              <!-- 4-Point Sparkle Stars -->
               <path d="M72 86 L76.5 96 L87 100.5 L76.5 105 L72 115 L67.5 105 L57 100.5 L67.5 96 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
               <path d="M208 86 L212.5 96 L223 100.5 L212.5 105 L208 115 L203.5 105 L193 100.5 L203.5 96 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
               <path d="M78 176 L81.5 184 L89.5 187.5 L81.5 191 L78 199 L74.5 191 L66.5 187.5 L74.5 184 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
               <path d="M192 184 L197.5 196 L209.5 201.5 L197.5 207 L192 219 L186.5 207 L174.5 201.5 L186.5 196 Z" fill="#ffe77a" stroke="#6e3800" stroke-width="2" />
-
-              <!-- Bold Embossed Zumi Wordmark -->
               <text x="140" y="164" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="-1" fill="#ffd942" stroke="#5e2d00" stroke-width="9" paint-order="stroke fill">Zumi</text>
-              <text x="140" y="162.5" text-anchor="middle" font-size="68" font-weight="900" letter-spacing="-1" fill="none" stroke="#fff7b2" stroke-width="1.4" opacity="0.65">Zumi</text>
-
-              <!-- Metallic Gloss Highlights -->
               <ellipse cx="82" cy="68" rx="24" ry="9" transform="rotate(-35 82 68)" fill="#ffffff" opacity="0.58" />
               <ellipse cx="198" cy="212" rx="20" ry="8" transform="rotate(-35 198 212)" fill="#ffffff" opacity="0.38" />
             </svg>
@@ -1256,12 +1211,59 @@
       </div>
     </section>
 
-    <!-- 4. AUKSION / SOVG'ALAR (TAYMERSIZ 1:1 + 3D ANIMATSIYA) -->
-    <section id="view-auction" class="view">
-      <div class="sub-txt" style="margin-bottom:10px;color:#e2e8f0;">
-        Eng ko'p tikkanlar sovg'ani oladi. Yutqazsangiz — tangalar to'liq qaytadi.
+    <!-- 4. O'YINLAR (SHASHKA & SHAXMAT) -->
+    <section id="view-games" class="view">
+      <div id="gameLobby">
+        <div class="sub-txt" style="margin-bottom:8px;color:#e2e8f0;">
+          O'yinni tanlang, tayyor stavkalardan birini bosing. Yutsangiz <b>1.5x</b> qaytariladi, yutqazsangiz tikilgan coin ayriladi.
+        </div>
+
+        <div class="game-select-grid">
+          <div class="game-mode-card selected" id="mode-checkers" onclick="selectGameMode('checkers')">
+            <div class="game-3d-badge" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">⚪</div>
+            <div style="font-size:16px;font-weight:900;">Shashka</div>
+            <div class="sub-txt" style="font-size:11px;margin-top:3px;">8x8 · Urish va Damka</div>
+          </div>
+          <div class="game-mode-card" id="mode-chess" onclick="selectGameMode('chess')">
+            <div class="game-3d-badge" style="background:linear-gradient(135deg,#10b981,#047857)">♞</div>
+            <div style="font-size:16px;font-weight:900;">Shaxmat</div>
+            <div class="sub-txt" style="font-size:11px;margin-top:3px;">8x8 · Donali o'yin</div>
+          </div>
+        </div>
+
+        <div class="section-cap">STAVKA TANLANG (MIN 200 ZUMI)</div>
+        <div class="card">
+          <div class="stake-grid" id="stakeButtonsGrid"></div>
+          <button class="btn-play-gold" id="startMatchBtn" onclick="startGameMatch()">
+            ⚔️ 200 ZUMI BILAN O'YNASH (YUTSA: 300)
+          </button>
+        </div>
       </div>
-      <div class="gifts-grid" id="auctionGrid"></div>
+
+      <!-- Active Match Screen -->
+      <div id="gameMatchBox" style="display:none;">
+        <div class="match-banner">
+          <div>
+            <div class="kicker" id="matchModeLabel">SHASHKA</div>
+            <div style="font-size:14px;font-weight:900;" id="opponentLabel">Raqib: ZumiBot (O'rtacha)</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="kicker">STAVKA / 1.5X</div>
+            <div style="font-size:13px;font-weight:900;color:#fde047;" id="matchStakeInfo">200 → 300</div>
+          </div>
+        </div>
+
+        <div class="sub-txt" id="turnStatusText" style="text-align:center;margin-bottom:8px;color:#fff;font-weight:700;">
+          Sizning navbatingiz (Oqlar)
+        </div>
+
+        <div class="board-wrap" id="boardGrid"></div>
+
+        <div class="board-actions">
+          <button class="btn-ghost-action" onclick="surrenderMatch()">🏳️ Taslim bo'lish</button>
+          <button class="btn-ghost-action" onclick="exitToLobby()">← Menyuga qaytish</button>
+        </div>
+      </div>
     </section>
 
     <!-- 5. PROFIL -->
@@ -1276,7 +1278,7 @@
         <span>🎟️ &nbsp;Promokod</span>
         <span>&gt;</span>
       </div>
-      <div class="prof-btn" onclick="showToast('ZumiCoin: Tanga bosing, do‘st taklif qilib baraban aylantiring va sovg‘alar yuting!')">
+      <div class="prof-btn" onclick="showToast('Shashka va Shaxmatda yutsangiz tikilgan summa 1.5x ga ko‘payadi!')">
         <span>📖 &nbsp;Darslik</span>
         <span>&gt;</span>
       </div>
@@ -1316,13 +1318,10 @@
           <button class="promo-submit" onclick="applyPromoCode()">Faollashtirish</button>
         </div>
       </div>
-      <div class="sub-txt" style="text-align:center;margin-top:12px;">
-        Har bir promokod bitta akkauntga bir marta ishlaydi.
-      </div>
     </section>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Dock -->
   <nav class="dock">
     <button class="dock-btn active" data-tab="home" onclick="openTab('home')">
       <span>🏠</span>
@@ -1343,9 +1342,9 @@
       </div>
       <span>Tanga</span>
     </div>
-    <button class="dock-btn" data-tab="auction" onclick="openTab('auction')">
-      <span>🔨</span>
-      <span>Auksion</span>
+    <button class="dock-btn" data-tab="games" onclick="openTab('games')">
+      <span>🎮</span>
+      <span>O'yinlar</span>
     </button>
     <button class="dock-btn" data-tab="profile" onclick="openTab('profile')">
       <span>👤</span>
@@ -1355,10 +1354,7 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     setTimeout(() => {
       document.getElementById("splashScreen").classList.add("hide");
@@ -1382,7 +1378,7 @@
     const DAILY_MAX = 500;
 
     const state = {
-      balance: Number(localStorage.getItem("zc_bal") || 100),
+      balance: Number(localStorage.getItem("zc_bal") || 1000),
       tapped: Number(localStorage.getItem("zc_tap_" + TODAY) || 100),
       bonusSom: Number(localStorage.getItem("zc_bonus_som") || 0),
       doneTasks: JSON.parse(localStorage.getItem("zc_done_tasks") || "[]"),
@@ -1398,7 +1394,7 @@
     }
 
     function fmt(n) {
-      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     }
 
     function showToast(msg) {
@@ -1406,7 +1402,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => t.classList.remove("show"), 2400);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function bumpChip() {
@@ -1424,165 +1420,19 @@
       </svg>`;
     }
 
-    function giftSvg(type) {
-      if (type === "lollipop") {
-        return `
-          <div class="gift-pattern"></div>
-          <div class="gift-float-3d">
-            <svg viewBox="0 0 120 120" width="92" height="92">
-              <defs>
-                <radialGradient id="lolliGrad" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#818cf8" />
-                  <stop offset="65%" stop-color="#3730a3" />
-                  <stop offset="100%" stop-color="#1e1b4b" />
-                </radialGradient>
-              </defs>
-              <rect x="55" y="64" width="10" height="44" rx="5" fill="#e2e8f0" />
-              <circle cx="60" cy="48" r="34" fill="url(#lolliGrad)" stroke="#17153b" stroke-width="4" />
-              <path d="M60 48 L60 14 A34 34 0 0 1 89 31 Z" fill="#f8fafc" />
-              <path d="M60 48 L89 65 A34 34 0 0 1 60 82 Z" fill="#f8fafc" />
-              <path d="M60 48 L31 65 A34 34 0 0 1 31 31 Z" fill="#f8fafc" />
-              <circle cx="60" cy="48" r="9" fill="#facc15" stroke="#854d0e" stroke-width="2" />
-              <ellipse cx="44" cy="28" rx="10" ry="5" transform="rotate(-30 44 28)" fill="#ffffff" opacity="0.45" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (type === "heart") {
-        return `
-          <div class="gift-pattern"></div>
-          <div class="gift-float-3d">
-            <svg viewBox="0 0 120 120" width="94" height="94">
-              <defs>
-                <radialGradient id="heartGrad" cx="35%" cy="25%" r="75%">
-                  <stop offset="0%" stop-color="#ff85c0" />
-                  <stop offset="60%" stop-color="#ec4899" />
-                  <stop offset="100%" stop-color="#9d174d" />
-                </radialGradient>
-                <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#fde047" />
-                  <stop offset="50%" stop-color="#facc15" />
-                  <stop offset="100%" stop-color="#ca8a04" />
-                </linearGradient>
-              </defs>
-              <path d="M60 100 C24 76, 14 48, 30 30 C43 16, 56 26, 60 36 C64 26, 77 16, 90 30 C106 48, 96 76, 60 100 Z" fill="url(#heartGrad)" />
-              <path d="M20 50 Q60 64 100 50 L96 64 Q60 77 24 64 Z" fill="url(#ribbonGrad)" stroke="#854d0e" stroke-width="1.5" />
-              <circle cx="60" cy="60" r="10" fill="#fef08a" stroke="#a16207" stroke-width="2" />
-              <ellipse cx="38" cy="36" rx="10" ry="5" transform="rotate(-25 38 36)" fill="#ffffff" opacity="0.5" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (type === "bear") {
-        return `
-          <div class="gift-pattern"></div>
-          <div class="gift-float-3d">
-            <svg viewBox="0 0 120 120" width="94" height="94">
-              <defs>
-                <radialGradient id="furGrad" cx="35%" cy="30%" r="75%">
-                  <stop offset="0%" stop-color="#d49b62" />
-                  <stop offset="70%" stop-color="#9c6634" />
-                  <stop offset="100%" stop-color="#693f18" />
-                </radialGradient>
-              </defs>
-              <circle cx="34" cy="30" r="14" fill="url(#furGrad)" />
-              <circle cx="86" cy="30" r="14" fill="url(#furGrad)" />
-              <circle cx="34" cy="30" r="7" fill="#e8c39e" opacity="0.7" />
-              <circle cx="86" cy="30" r="7" fill="#e8c39e" opacity="0.7" />
-              <ellipse cx="60" cy="84" rx="28" ry="24" fill="url(#furGrad)" />
-              <circle cx="60" cy="48" r="28" fill="url(#furGrad)" />
-              <ellipse cx="28" cy="76" rx="10" ry="7" transform="rotate(-20 28 76)" fill="url(#furGrad)" />
-              <ellipse cx="92" cy="76" rx="10" ry="7" transform="rotate(20 92 76)" fill="url(#furGrad)" />
-              <ellipse cx="60" cy="54" rx="13" ry="9" fill="#f3d5b5" />
-              <circle cx="49" cy="43" r="4" fill="#1e1206" />
-              <circle cx="71" cy="43" r="4" fill="#1e1206" />
-              <circle cx="48" cy="41.5" r="1.4" fill="#ffffff" />
-              <circle cx="70" cy="41.5" r="1.4" fill="#ffffff" />
-              <ellipse cx="60" cy="51" rx="5" ry="3.5" fill="#2c1807" />
-              <path d="M54 58 Q60 63 66 58" stroke="#2c1807" stroke-width="2.5" fill="none" stroke-linecap="round" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (type === "premium") {
-        return `
-          <div class="gift-pattern"></div>
-          <div class="gift-float-3d">
-            <svg viewBox="0 0 120 120" width="96" height="96">
-              <defs>
-                <linearGradient id="boxGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#4ade80" />
-                  <stop offset="100%" stop-color="#15803d" />
-                </linearGradient>
-                <linearGradient id="starGold" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#fef08a" />
-                  <stop offset="100%" stop-color="#eab308" />
-                </linearGradient>
-              </defs>
-              <circle cx="32" cy="30" r="8" fill="#f43f5e" />
-              <circle cx="90" cy="32" r="8" fill="#38bdf8" />
-              <circle cx="26" cy="54" r="6" fill="#facc15" />
-              <polygon points="60,12 69,32 91,35 75,49 79,71 60,60 41,71 45,49 29,35 51,32" fill="url(#starGold)" stroke="#a16207" stroke-width="2.5" />
-              <rect x="28" y="64" width="64" height="40" rx="8" fill="url(#boxGreen)" />
-              <rect x="55" y="64" width="10" height="40" fill="#fde047" />
-              <rect x="24" y="58" width="72" height="12" rx="5" fill="#22c55e" stroke="#166534" stroke-width="1.5" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (type === "cap") {
-        return `
-          <div class="gift-pattern"></div>
-          <div class="gift-float-3d">
-            <svg viewBox="0 0 120 120" width="92" height="92">
-              <path d="M26 68 C26 36, 86 36, 86 68 Z" fill="#64748b" stroke="#1e293b" stroke-width="3" />
-              <path d="M54 68 L104 74 C98 84, 62 84, 48 75 Z" fill="#475569" stroke="#1e293b" stroke-width="3" />
-              <ellipse cx="48" cy="48" rx="12" ry="5" transform="rotate(-25 48 48)" fill="#ffffff" opacity="0.35" />
-            </svg>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="gift-pattern"></div>
-        <div class="gift-float-3d">
-          <svg viewBox="0 0 120 120" width="92" height="92">
-            <rect x="46" y="14" width="28" height="92" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5" />
-            <circle cx="60" cy="60" r="26" fill="#f8fafc" stroke="#334155" stroke-width="5" />
-            <line x1="60" y1="60" x2="60" y2="44" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
-            <line x1="60" y1="60" x2="73" y2="60" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
-            <circle cx="60" cy="60" r="3.5" fill="#0f172a" />
-          </svg>
-        </div>
-      `;
-    }
-
     const rouletteItems = [
-      { name: "Plush Pepe", bg: "#2b3240", art: "🐸", prizeCoins: 1500 },
-      { name: "Durov's Cap", bg: "#3f7a53", art: giftSvg("cap"), prizeCoins: 2500 },
-      { name: "Precious Peach", bg: "#2f6294", art: "🍑", prizeCoins: 3000 },
-      { name: "Swiss Watch", bg: "#379675", art: giftSvg("watch"), prizeCoins: 5000 },
-      { name: "Premium", bg: "#593b8c", art: giftSvg("premium"), prizeCoins: 10000 }
+      { name: "1 500 Zumi", bg: "#2b3240", icon: "🪙", prizeCoins: 1500 },
+      { name: "2 500 Zumi", bg: "#3f7a53", icon: "💎", prizeCoins: 2500 },
+      { name: "3 000 Zumi", bg: "#2f6294", icon: "👑", prizeCoins: 3000 },
+      { name: "5 000 Zumi", bg: "#379675", icon: "🔥", prizeCoins: 5000 },
+      { name: "10 000 Zumi", bg: "#593b8c", icon: "⚡", prizeCoins: 10000 }
     ];
 
     const tasksData = [
-      { id: "v1", ico: "📺", title: "Video reklama ko'ring", meta: "+100 · 0/10 · Oxirigacha ko'ring", reward: 100 },
-      { id: "v2", ico: "🔗", title: "Hamkor sahifasini oching", meta: "+100 · 0/5 · 10 soniya qoling", reward: 100 },
+      { id: "v1", ico: "📺", title: "Video reklama ko'ring", meta: "+100 Zumi Coin", reward: 100 },
+      { id: "v2", ico: "🔗", title: "Hamkor sahifasini oching", meta: "+150 Zumi Coin", reward: 150 },
       { id: "v3", ico: "💎", title: "Zumi VIP kanalga obuna bo'ling", meta: "+250 Zumi Coin", reward: 250 },
-      { id: "v4", ico: "✓", title: "Istoriya qo'yish", meta: "+300 ZUMI · Story havolangiz orqali kimdir kirsa", reward: 300 }
-    ];
-
-    const auctionItems = [
-      { name: "Hypno Lollipop", price: 130001, bg: "#9e8b3b", art: giftSvg("lollipop"), badge: "" },
-      { name: "Yurak", price: 22701, bg: "#2b3547", art: giftSvg("heart"), badge: "10 g'olib" },
-      { name: "Ayiqcha", price: 8801, bg: "#2b3547", art: giftSvg("bear"), badge: "10 g'olib" },
-      { name: "Telegram Premium · 1 oy", price: 125001, bg: "#2b3547", art: giftSvg("premium"), badge: "" },
-      { name: "Durov's Cap", price: 45000, bg: "#3b7550", art: giftSvg("cap"), badge: "5 g'olib" },
-      { name: "Swiss Watch", price: 75000, bg: "#338c6e", art: giftSvg("watch"), badge: "3 g'olib" }
+      { id: "v4", ico: "✓", title: "Istoriya qo'yish", meta: "+300 Zumi Coin", reward: 300 }
     ];
 
     const coinPacks = [
@@ -1598,7 +1448,7 @@
       const repeated = [...rouletteItems, ...rouletteItems, ...rouletteItems, ...rouletteItems];
       track.innerHTML = repeated.map(it => `
         <div class="r-item">
-          <div class="r-art" style="background:${it.bg};font-size:30px;">${it.art}</div>
+          <div class="r-art" style="background:${it.bg}">${it.icon}</div>
           <div class="r-name">${it.name}</div>
         </div>
       `).join("");
@@ -1625,23 +1475,6 @@
       }).join("");
     }
 
-    function renderAuction() {
-      const grid = document.getElementById("auctionGrid");
-      grid.innerHTML = auctionItems.map(it => `
-        <div class="gift-card" onclick="bidGift('${it.name}', ${it.price})">
-          <div class="gift-art-box" style="background:${it.bg}">
-            ${it.art}
-            ${it.badge ? `<span class="winners-badge">${it.badge}</span>` : ""}
-          </div>
-          <div class="gift-title">${it.name}</div>
-          <div class="gift-cost">
-            ${smallZumiBadge(18)}
-            <span>${fmt(it.price)}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
     function renderPacks() {
       const grid = document.getElementById("packsGrid");
       grid.innerHTML = coinPacks.map(p => `
@@ -1661,9 +1494,7 @@
       document.getElementById("bonusSomText").textContent = fmt(state.bonusSom) + " so'm";
       document.getElementById("limitRatioText").textContent = `${state.tapped} / ${DAILY_MAX}`;
       document.getElementById("limitFillBar").style.width = Math.min(100, (state.tapped / DAILY_MAX) * 100) + "%";
-
-      const spinBtn = document.getElementById("spinRouletteBtn");
-      spinBtn.style.display = state.bonusSom >= 10000 ? "block" : "none";
+      document.getElementById("spinRouletteBtn").style.display = state.bonusSom >= 10000 ? "block" : "none";
 
       const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (u) {
@@ -1678,23 +1509,20 @@
           document.getElementById("profileBigAvatar").textContent = letter;
         }
       }
+      updateStartButtonText();
     }
 
     function openTab(tab) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + tab).classList.add("active");
-
-      document.querySelectorAll(".dock-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.getElementById("dockMidBtn").classList.toggle("active", tab === "tap");
 
       const heading = document.getElementById("topHeading");
       const topRight = document.getElementById("topRightGroup");
-
-      if (tab === "auction") {
+      if (tab === "games") {
         heading.style.display = "block";
-        heading.textContent = "Auksion";
+        heading.textContent = "O'yinlar";
         topRight.style.display = "flex";
       } else if (tab === "tap" || tab === "profile") {
         heading.style.display = "none";
@@ -1712,6 +1540,7 @@
       document.getElementById("topRightGroup").style.display = "none";
     }
 
+    // Tap Coin
     const tapBtn = document.getElementById("tapCoinBtn");
     tapBtn.addEventListener("click", (e) => {
       if (state.tapped >= DAILY_MAX) {
@@ -1723,10 +1552,7 @@
       persist();
       syncUI();
       bumpChip();
-
-      if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("medium");
-      }
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
 
       tapBtn.classList.remove("tap-pop");
       void tapBtn.offsetWidth;
@@ -1756,19 +1582,11 @@
       persist();
       syncUI();
       showToast("Do'st taklif qilindi! +10 000 so'm qo'shildi — barabanni aylantiring!");
-      if (tg && tg.openTelegramLink) {
-        const shareUrl = "https://t.me/share/url?url=https://t.me/Zumi_coin_bot&text=" + encodeURIComponent("ZumiCoin o'yiniga qo'shil va bepul sovg'alar yutib ol!");
-        tg.openTelegramLink(shareUrl);
-      }
     }
 
     let isSpinning = false;
     function spinBonusWheel() {
-      if (isSpinning) return;
-      if (state.bonusSom < 10000) {
-        showToast("Baraban uchun kamida 10 000 so'm bonus kerak!");
-        return;
-      }
+      if (isSpinning || state.bonusSom < 10000) return;
       isSpinning = true;
       state.bonusSom -= 10000;
       persist();
@@ -1776,15 +1594,12 @@
 
       const track = document.getElementById("rouletteTrack");
       const winIdx = Math.floor(Math.random() * rouletteItems.length);
-      const targetSlot = 10 + winIdx;
       const stepPx = 106;
-
       track.style.transition = "none";
       track.style.transform = "translateX(0px)";
       void track.offsetWidth;
-
       track.style.transition = "transform 3.4s cubic-bezier(0.12, 0.85, 0.22, 1)";
-      track.style.transform = `translateX(-${targetSlot * stepPx}px)`;
+      track.style.transform = `translateX(-${(10 + winIdx) * stepPx}px)`;
 
       setTimeout(() => {
         const won = rouletteItems[winIdx];
@@ -1793,7 +1608,7 @@
         syncUI();
         bumpChip();
         isSpinning = false;
-        showToast(`🎉 Tabriklaymiz! ${won.name} (+${fmt(won.prizeCoins)} Zumi) yutdingiz!`);
+        showToast(`🎉 Tabriklaymiz! +${fmt(won.prizeCoins)} Zumi yutdingiz!`);
       }, 3500);
     }
 
@@ -1811,37 +1626,19 @@
       showToast(`+${fmt(reward)} Zumi Coin qo'shildi!`);
     }
 
-    function bidGift(name, price) {
-      if (state.balance < price) {
-        showToast(`Yetarli Zumi yo'q! ${fmt(price)} Zumi kerak.`);
-        return;
-      }
-      state.balance -= price;
-      persist();
-      syncUI();
-      bumpChip();
-      showToast(`✅ ${name} uchun ${fmt(price)} Zumi tikildi!`);
-    }
-
     function buyPack(coins, som) {
       state.balance += coins;
       persist();
       syncUI();
       bumpChip();
-      showToast(`💎 ${som} paket faollashtirildi: +${fmt(coins)} Zumi!`);
+      showToast(`💎 ${som} paket qo'shildi: +${fmt(coins)} Zumi!`);
     }
 
     function applyPromoCode() {
       const inp = document.getElementById("promoField");
       const code = inp.value.trim().toUpperCase();
-      if (!code) {
-        showToast("Promokodni kiriting!");
-        return;
-      }
-      if (state.usedPromos.includes(code)) {
-        showToast("Bu promokod ishlatilgan!");
-        return;
-      }
+      if (!code) return showToast("Promokodni kiriting!");
+      if (state.usedPromos.includes(code)) return showToast("Bu promokod ishlatilgan!");
       if (code === "ZUMI100" || code === "ZUMI2026") {
         state.usedPromos.push(code);
         state.balance += 500;
@@ -1855,10 +1652,393 @@
       }
     }
 
+    /* ==================== SHASHKA & SHAXMAT ENGINE ==================== */
+    const STAKES = [200, 500, 1000, 2000, 5000, 10000];
+    let selectedMode = "checkers"; // 'checkers' | 'chess'
+    let selectedStake = 200;
+
+    const match = {
+      active: false,
+      stake: 200,
+      payout: 300,
+      mode: "checkers",
+      turn: "w", // 'w' = player, 'b' = opponent/AI
+      board: [],
+      selected: null,
+      hints: [],
+      aiTimer: null
+    };
+
+    function renderStakeButtons() {
+      const g = document.getElementById("stakeButtonsGrid");
+      g.innerHTML = STAKES.map(st => `
+        <button class="stake-btn ${st === selectedStake ? "active" : ""}" onclick="pickStake(${st})">
+          <span>${fmt(st)}</span>
+          <span class="stake-win-tag">1.5x → ${fmt(Math.floor(st * 1.5))}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectGameMode(mode) {
+      selectedMode = mode;
+      document.getElementById("mode-checkers").classList.toggle("selected", mode === "checkers");
+      document.getElementById("mode-chess").classList.toggle("selected", mode === "chess");
+      updateStartButtonText();
+    }
+
+    function pickStake(st) {
+      selectedStake = st;
+      renderStakeButtons();
+      updateStartButtonText();
+    }
+
+    function updateStartButtonText() {
+      const winAmt = Math.floor(selectedStake * 1.5);
+      const btn = document.getElementById("startMatchBtn");
+      if (btn) {
+        btn.textContent = `⚔️ ${fmt(selectedStake)} ZUMI BILAN O'YNASH (YUTSA: ${fmt(winAmt)})`;
+      }
+    }
+
+    function initCheckersBoard() {
+      const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 8; c++) {
+          if ((r + c) % 2 === 1) b[r][c] = { color: "b", king: false };
+        }
+      }
+      for (let r = 5; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if ((r + c) % 2 === 1) b[r][c] = { color: "w", king: false };
+        }
+      }
+      return b;
+    }
+
+    function initChessBoard() {
+      const back = ["r", "n", "b", "q", "k", "b", "n", "r"];
+      const b = Array.from({ length: 8 }, () => Array(8).fill(null));
+      for (let c = 0; c < 8; c++) {
+        b[0][c] = { color: "b", type: back[c] };
+        b[1][c] = { color: "b", type: "p" };
+        b[6][c] = { color: "w", type: "p" };
+        b[7][c] = { color: "w", type: back[c] };
+      }
+      return b;
+    }
+
+    const CHESS_GLYPHS = {
+      w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
+      b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
+    };
+
+    function startGameMatch() {
+      if (selectedStake < 200) {
+        showToast("Minimal stavka 200 Zumi!");
+        return;
+      }
+      if (state.balance < selectedStake) {
+        showToast(`Balansda yetarli Zumi yo'q! ${fmt(selectedStake)} Zumi kerak.`);
+        return;
+      }
+
+      // Deduct stake upfront
+      state.balance -= selectedStake;
+      persist();
+      syncUI();
+      bumpChip();
+
+      // Check simulated live pool or fallback to medium-level AI opponent
+      const hasLivePeer = Math.random() < 0.25;
+      const oppName = hasLivePeer
+        ? "Oyinchi #" + (104 + Math.floor(Math.random() * 890))
+        : "ZumiBot · O'rtacha";
+
+      match.active = true;
+      match.stake = selectedStake;
+      match.payout = Math.floor(selectedStake * 1.5);
+      match.mode = selectedMode;
+      match.turn = "w";
+      match.selected = null;
+      match.hints = [];
+      match.board = selectedMode === "checkers" ? initCheckersBoard() : initChessBoard();
+
+      document.getElementById("gameLobby").style.display = "none";
+      document.getElementById("gameMatchBox").style.display = "block";
+      document.getElementById("matchModeLabel").textContent = selectedMode === "checkers" ? "SHASHKA" : "SHAXMAT";
+      document.getElementById("opponentLabel").textContent = "Raqib: " + oppName;
+      document.getElementById("matchStakeInfo").textContent = `${fmt(match.stake)} → ${fmt(match.payout)}`;
+      document.getElementById("turnStatusText").textContent = "Sizning navbatingiz (Oqlar)";
+
+      renderBoard();
+      showToast(hasLivePeer ? `${oppName} topildi! O'yin boshlandi.` : "Bo'sh o'yinchi yo'q — ZumiBot (O'rtacha) o'yinga kirdi!");
+    }
+
+    function getMovesFor(board, mode, r, c) {
+      const piece = board[r][c];
+      if (!piece) return [];
+      const moves = [];
+
+      if (mode === "checkers") {
+        const dirs = piece.king
+          ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+          : piece.color === "w"
+            ? [[-1, -1], [-1, 1]]
+            : [[1, -1], [1, 1]];
+
+        // Captures
+        for (const [dr, dc] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+          const mr = r + dr, mc = c + dc;
+          const jr = r + dr * 2, jc = c + dc * 2;
+          if (jr >= 0 && jr < 8 && jc >= 0 && jc < 8) {
+            const mid = board[mr][mc];
+            if (mid && mid.color !== piece.color && !board[jr][jc]) {
+              moves.push({ r: jr, c: jc, cap: [mr, mc] });
+            }
+          }
+        }
+
+        // Normal steps
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && !board[nr][nc]) {
+            moves.push({ r: nr, c: nc, cap: null });
+          }
+        }
+        return moves;
+      }
+
+      // Chess rules (simplified standard piece movement + capture)
+      const t = piece.type;
+      const enemy = (nr, nc) => board[nr][nc] && board[nr][nc].color !== piece.color;
+      const empty = (nr, nc) => !board[nr][nc];
+
+      if (t === "p") {
+        const dir = piece.color === "w" ? -1 : 1;
+        const startRow = piece.color === "w" ? 6 : 1;
+        if (r + dir >= 0 && r + dir < 8 && empty(r + dir, c)) {
+          moves.push({ r: r + dir, c });
+          if (r === startRow && empty(r + dir * 2, c)) {
+            moves.push({ r: r + dir * 2, c });
+          }
+        }
+        for (const dc of [-1, 1]) {
+          const nr = r + dir, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && enemy(nr, nc)) {
+            moves.push({ r: nr, c: nc });
+          }
+        }
+      } else if (t === "n") {
+        for (const [dr, dc] of [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && (empty(nr, nc) || enemy(nr, nc))) {
+            moves.push({ r: nr, c: nc });
+          }
+        }
+      } else if (t === "k") {
+        for (const [dr, dc] of [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && (empty(nr, nc) || enemy(nr, nc))) {
+            moves.push({ r: nr, c: nc });
+          }
+        }
+      } else {
+        const rays = [];
+        if (t === "r" || t === "q") rays.push([-1, 0], [1, 0], [0, -1], [0, 1]);
+        if (t === "b" || t === "q") rays.push([-1, -1], [-1, 1], [1, -1], [1, 1]);
+        for (const [dr, dc] of rays) {
+          let nr = r + dr, nc = c + dc;
+          while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+            if (empty(nr, nc)) {
+              moves.push({ r: nr, c: nc });
+            } else {
+              if (enemy(nr, nc)) moves.push({ r: nr, c: nc });
+              break;
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      }
+      return moves;
+    }
+
+    function applyMove(board, mode, fromR, fromC, mv) {
+      const piece = board[fromR][fromC];
+      board[mv.r][mv.c] = piece;
+      board[fromR][fromC] = null;
+
+      if (mode === "checkers") {
+        if (mv.cap) {
+          board[mv.cap[0]][mv.cap[1]] = null;
+        }
+        if ((piece.color === "w" && mv.r === 0) || (piece.color === "b" && mv.r === 7)) {
+          piece.king = true;
+        }
+      } else if (piece.type === "p" && (mv.r === 0 || mv.r === 7)) {
+        piece.type = "q";
+      }
+    }
+
+    function checkMatchOutcome() {
+      let wCount = 0, bCount = 0;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = match.board[r][c];
+          if (p) {
+            if (p.color === "w") wCount++;
+            else bCount++;
+          }
+        }
+      }
+      if (bCount === 0) {
+        finishMatch(true, "Siz g'alaba qozondingiz!");
+        return true;
+      }
+      if (wCount === 0) {
+        finishMatch(false, "Raqib g'alaba qozondi!");
+        return true;
+      }
+      return false;
+    }
+
+    function finishMatch(playerWon, reason) {
+      match.active = false;
+      clearTimeout(match.aiTimer);
+
+      if (playerWon) {
+        state.balance += match.payout;
+        persist();
+        syncUI();
+        bumpChip();
+        showToast(`🏆 ${reason} +${fmt(match.payout)} Zumi (1.5x) qo'shildi!`);
+      } else {
+        showToast(`💔 ${reason} -${fmt(match.stake)} Zumi ayrildi.`);
+      }
+
+      setTimeout(() => {
+        exitToLobby();
+      }, 950);
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById("boardGrid");
+      grid.innerHTML = "";
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isDark = (r + c) % 2 === 1;
+          const sq = document.createElement("div");
+          sq.className = `sq ${isDark ? "dark" : "light"}`;
+
+          if (match.selected && match.selected.r === r && match.selected.c === c) {
+            sq.classList.add("selected");
+          }
+          if (match.hints.some(h => h.r === r && h.c === c)) {
+            sq.classList.add("hint");
+          }
+
+          const p = match.board[r][c];
+          if (p) {
+            if (match.mode === "checkers") {
+              const disc = document.createElement("div");
+              disc.className = `checker-piece ${p.color === "w" ? "white-p" : "black-p"}`;
+              disc.textContent = p.king ? "👑" : "";
+              sq.appendChild(disc);
+            } else {
+              sq.textContent = CHESS_GLYPHS[p.color][p.type];
+            }
+          }
+
+          sq.onclick = () => onSquareClick(r, c);
+          grid.appendChild(sq);
+        }
+      }
+    }
+
+    function onSquareClick(r, c) {
+      if (!match.active || match.turn !== "w") return;
+
+      const hint = match.hints.find(h => h.r === r && h.c === c);
+      if (hint && match.selected) {
+        applyMove(match.board, match.mode, match.selected.r, match.selected.c, hint);
+        match.selected = null;
+        match.hints = [];
+        renderBoard();
+
+        if (checkMatchOutcome()) return;
+
+        match.turn = "b";
+        document.getElementById("turnStatusText").textContent = "Raqib yuryapti...";
+        match.aiTimer = setTimeout(runMediumAiMove, 520);
+        return;
+      }
+
+      const p = match.board[r][c];
+      if (p && p.color === "w") {
+        match.selected = { r, c };
+        match.hints = getMovesFor(match.board, match.mode, r, c);
+        renderBoard();
+      } else {
+        match.selected = null;
+        match.hints = [];
+        renderBoard();
+      }
+    }
+
+    // Medium-level AI: prioritizes captures and center/forward progress, occasionally picks a solid alternative
+    function runMediumAiMove() {
+      if (!match.active || match.turn !== "b") return;
+
+      const candidates = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = match.board[r][c];
+          if (p && p.color === "b") {
+            const mvs = getMovesFor(match.board, match.mode, r, c);
+            for (const mv of mvs) {
+              let score = mv.r * 2;
+              if (mv.cap) score += 25;
+              if (match.mode === "chess" && match.board[mv.r][mv.c]) score += 20;
+              if (mv.c >= 2 && mv.c <= 5) score += 3;
+              score += Math.random() * 6;
+              candidates.push({ fromR: r, fromC: c, mv, score });
+            }
+          }
+        }
+      }
+
+      if (candidates.length === 0) {
+        finishMatch(true, "Raqibda yurish qolmadi — siz yutdingiz!");
+        return;
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      const chosen = candidates[Math.min(candidates.length - 1, Math.random() < 0.72 ? 0 : 1)];
+      applyMove(match.board, match.mode, chosen.fromR, chosen.fromC, chosen.mv);
+      renderBoard();
+
+      if (checkMatchOutcome()) return;
+
+      match.turn = "w";
+      document.getElementById("turnStatusText").textContent = "Sizning navbatingiz (Oqlar)";
+    }
+
+    function surrenderMatch() {
+      if (!match.active) return;
+      finishMatch(false, "Siz taslim bo'ldingiz!");
+    }
+
+    function exitToLobby() {
+      match.active = false;
+      clearTimeout(match.aiTimer);
+      document.getElementById("gameMatchBox").style.display = "none";
+      document.getElementById("gameLobby").style.display = "block";
+    }
+
     renderRoulette();
     renderTasks();
-    renderAuction();
     renderPacks();
+    renderStakeButtons();
     syncUI();
   </script>
 </body>
