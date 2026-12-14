@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Zumi Coin</title>
+  <title>ZumiCoin</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-1: #1a2130;
-      --bg-2: #2b364b;
-      --bg-3: #121722;
-      --card: rgba(25, 32, 46, 0.82);
-      --card-hover: rgba(38, 48, 68, 0.92);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg-top: #657287;
+      --bg-mid: #4c576b;
+      --bg-bot: #374152;
+      --card: rgba(29, 36, 48, 0.92);
+      --card-inner: rgba(41, 50, 66, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
-      --muted: #9fb0c7;
-      --gold-1: #fff6b8;
+      --muted: #b0bccf;
+      --gold-1: #fff6b3;
       --gold-2: #ffd038;
-      --gold-3: #f59e0b;
-      --gold-4: #9a4e00;
-      --violet: #a855f7;
-      --cyan: #38bdf8;
+      --gold-3: #e09112;
+      --gold-4: #8a4b00;
     }
 
     * {
@@ -35,16 +33,102 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 12%, rgba(255, 208, 56, 0.18), transparent 42%),
-        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.11), transparent 48%),
-        linear-gradient(165deg, var(--bg-2) 0%, var(--bg-1) 52%, var(--bg-3) 100%);
-      padding-bottom: 102px;
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 80% 30%, rgba(255, 208, 56, 0.10), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      padding-bottom: 98px;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Ambient floating premium particles */
+    /* Splash Screen */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.14), transparent 55%),
+        linear-gradient(180deg, #1b2028 0%, #101318 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-emblem {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 218, 90, 0.25), rgba(20, 24, 32, 0.9));
+      border: 2px solid rgba(255, 208, 56, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 208, 56, 0.25);
+      margin-bottom: 26px;
+      animation: floatSlow 2.4s ease-in-out infinite;
+    }
+
+    .splash-gifts {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .splash-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .splash-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    .splash-bar {
+      width: 210px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .splash-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #ffd038);
+      border-radius: 999px;
+      animation: loadFill 1.25s ease-out forwards;
+    }
+
+    @keyframes loadFill {
+      to { width: 100%; }
+    }
+
+    .splash-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    /* Ambient floating sparkles */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -55,23 +139,16 @@
 
     .spark {
       position: absolute;
-      font-size: 16px;
+      font-size: 15px;
       opacity: 0;
-      filter: drop-shadow(0 0 8px rgba(255, 215, 90, 0.55));
-      animation: driftSpark linear infinite;
+      animation: driftUp linear infinite;
     }
 
-    @keyframes driftSpark {
-      0% {
-        transform: translateY(105vh) rotate(0deg) scale(0.7);
-        opacity: 0;
-      }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.65; }
-      100% {
-        transform: translateY(-12vh) rotate(260deg) scale(1.15);
-        opacity: 0;
-      }
+    @keyframes driftUp {
+      0% { transform: translateY(104vh) scale(0.75) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.15) rotate(240deg); opacity: 0; }
     }
 
     .app {
@@ -79,291 +156,293 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px 14px 20px;
+      padding: 12px 14px 20px;
     }
 
+    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      min-height: 38px;
+      margin-bottom: 12px;
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, #ffe484, #ffffff);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shineText 4s linear infinite;
-    }
-
-    .pro-badge {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #7c3aed, #db2777, #f59e0b);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
-    }
-
-    @keyframes shineText {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+    .page-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .top-right {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-left: auto;
     }
 
-    .balance-pill {
+    .bal-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(15, 21, 33, 0.82);
-      border: 1px solid rgba(255, 208, 56, 0.42);
-      padding: 6px 12px;
+      background: rgba(24, 30, 41, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 12px 5px 7px;
       border-radius: 999px;
-      font-weight: 800;
       font-size: 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(255, 208, 56, 0.12);
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease;
     }
 
-    .balance-pill.bump {
-      transform: scale(1.08);
+    .bal-chip.bump {
+      transform: scale(1.09);
     }
 
-    .avatar-dot {
-      width: 35px;
-      height: 35px;
+    .user-avatar {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-3));
-      color: #261400;
+      background: linear-gradient(135deg, #f59e0b, #7c2d12);
+      color: #fff;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(255, 245, 180, 0.55);
-      box-shadow: 0 0 14px rgba(255, 208, 56, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      overflow: hidden;
     }
 
-    .section-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin: 16px 4px 8px;
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
+    /* Cards */
     .card {
       position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
       overflow: hidden;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.06) 50%, transparent 80%);
-      transform: translateX(-100%);
-      animation: cardSheen 6s ease-in-out infinite;
-      pointer-events: none;
+    .section-cap {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: #d6dfed;
+      text-transform: uppercase;
+      margin: 16px 4px 8px;
     }
 
-    @keyframes cardSheen {
-      0%, 75% { transform: translateX(-100%); }
-      100% { transform: translateX(120%); }
-    }
-
-    .hero-box {
+    /* 30-day Gift Box */
+    .gift-hero {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .gift-3d {
-      width: 80px;
-      height: 80px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #9f7aea, #6d28d9, #4c1d95);
+    .purple-gift-box {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
-      box-shadow: inset 0 2px 8px rgba(255,255,255,0.4), 0 12px 24px rgba(109, 40, 217, 0.45);
-      flex-shrink: 0;
-      animation: floatGentle 3s ease-in-out infinite;
+      animation: floatSlow 3s ease-in-out infinite;
     }
 
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-5px) rotate(2deg); }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
-    .hero-kicker {
-      font-size: 11px;
+    .kicker {
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.9px;
-      color: #d8b4fe;
+      letter-spacing: 1px;
+      color: var(--muted);
       text-transform: uppercase;
     }
 
-    .hero-big {
-      font-size: 26px;
-      font-weight: 900;
-      margin: 2px 0;
+    .serif-big {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 3px 0;
     }
 
-    .hero-sub {
+    .sub-txt {
       font-size: 13px;
       color: var(--muted);
+      line-height: 1.35;
     }
 
-    .mini-slots {
+    .mini-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 7px;
       margin-top: 14px;
     }
 
-    .slot-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 13px;
-      height: 46px;
+    .mini-tile {
+      height: 48px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 800;
-      transition: transform 0.2s ease, background 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
     }
 
-    .slot-item:hover {
-      transform: translateY(-2px) scale(1.05);
-      background: rgba(255, 208, 56, 0.14);
+    .mini-tile::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 208, 56, 0.7);
     }
 
-    .btn-ghost, .btn-light, .btn-gold {
+    .btn-dark-pill {
       width: 100%;
-      border: none;
-      border-radius: 15px;
-      padding: 13px 16px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-ghost:active, .btn-light:active, .btn-gold:active {
-      transform: scale(0.97);
-    }
-
-    .btn-ghost {
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
     }
 
-    .btn-light {
-      margin-top: 12px;
-      background: linear-gradient(180deg, #ffffff, #e2e8f0);
-      color: #0f172a;
-      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.14);
+    .btn-dark-pill:active {
+      transform: scale(0.98);
+      background: rgba(255, 255, 255, 0.12);
     }
 
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 48%, var(--gold-3));
-      color: #241300;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.36);
-    }
-
-    .bonus-header {
+    /* Friend Bonus & Roulette */
+    .bonus-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .bonus-amount {
-      font-size: 24px;
+    .bonus-som {
+      font-size: 26px;
       font-weight: 900;
       margin-top: 2px;
     }
 
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .btn-mini-invite {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .showcase-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 12px;
+    .roulette-frame {
+      position: relative;
+      margin-top: 14px;
+      background: rgba(18, 23, 32, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px 0;
+      overflow: hidden;
     }
 
-    .show-card {
-      background: linear-gradient(165deg, rgba(16, 185, 129, 0.28), rgba(15, 23, 42, 0.85));
-      border-radius: 15px;
-      padding: 10px 6px;
+    .roulette-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #fff099, #eab308, #fff099);
+      box-shadow: 0 0 12px rgba(255, 208, 56, 0.9);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .roulette-needle::before,
+    .roulette-needle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+    }
+
+    .roulette-needle::before {
+      top: 0;
+      border-top: 8px solid #fde047;
+    }
+
+    .roulette-needle::after {
+      bottom: 0;
+      border-bottom: 8px solid #fde047;
+    }
+
+    .roulette-track {
+      display: flex;
+      gap: 10px;
+      padding-left: calc(50% - 48px);
+      will-change: transform;
+    }
+
+    .r-item {
+      width: 96px;
+      flex-shrink: 0;
+      background: rgba(38, 47, 63, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 8px 6px;
       text-align: center;
-      border: 1px solid rgba(255,255,255,0.13);
-      transition: transform 0.2s ease;
+      position: relative;
     }
 
-    .show-card:nth-child(2) {
-      background: linear-gradient(165deg, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.85));
+    .r-item::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 3px;
+      background: #f59e0b;
     }
 
-    .show-card:nth-child(3) {
-      background: linear-gradient(165deg, rgba(245, 158, 11, 0.28), rgba(15, 23, 42, 0.85));
+    .r-art {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 6px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .show-card:nth-child(4) {
-      background: linear-gradient(165deg, rgba(168, 85, 247, 0.32), rgba(15, 23, 42, 0.85));
-    }
-
-    .show-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .show-emoji {
-      font-size: 28px;
-      display: block;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
-    }
-
-    .show-name {
+    .r-name {
       font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
@@ -371,140 +450,51 @@
       text-overflow: ellipsis;
     }
 
-    /* Tap screen */
-    .tap-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 6px;
-    }
-
-    .tap-bal-label {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .tap-bal-num {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 38px;
-      font-weight: 900;
-      margin: 4px 0 14px;
-      text-shadow: 0 6px 22px rgba(255, 208, 56, 0.25);
-    }
-
-    .coin-stage {
-      position: relative;
-      width: 266px;
-      height: 266px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0 20px;
-    }
-
-    .halo-ring {
-      position: absolute;
-      width: 246px;
-      height: 246px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 212, 64, 0.28) 45%, rgba(168, 85, 247, 0.14) 70%, transparent 75%);
-      animation: pulseHalo 2.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes pulseHalo {
-      0%, 100% { transform: scale(0.96); opacity: 0.75; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-
-    .coin-btn {
-      position: relative;
-      width: 234px;
-      height: 234px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 22px rgba(255, 204, 51, 0.25));
-      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .coin-btn.hit {
-      transform: scale(0.92) rotate(-2deg);
-    }
-
-    .ripple-wave {
-      position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 232, 128, 0.75);
-      pointer-events: none;
-      animation: rippleOut 0.65s ease-out forwards;
-    }
-
-    @keyframes rippleOut {
-      0% { transform: scale(0.85); opacity: 0.9; }
-      100% { transform: scale(1.35); opacity: 0; }
-    }
-
-    .float-plus {
-      position: absolute;
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--gold-1);
-      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 208, 56, 0.65);
-      pointer-events: none;
-      animation: floatUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
-      100% { opacity: 0; transform: translate(-50%, -78px) scale(1.22); }
-    }
-
-    .limit-bar-card {
+    .btn-white-full {
       width: 100%;
+      margin-top: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .btn-white-full:active {
+      transform: scale(0.98);
+    }
+
+    .btn-spin-ready {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      color: #261400;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
+      animation: pulseReady 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseReady {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* Tasks */
+    .task-group {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 15px;
-      backdrop-filter: blur(12px);
-    }
-
-    .limit-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .progress-track {
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
       overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f59e0b, #ffd038, #fff6b8);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Tasks & Shop */
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .task-row {
@@ -512,16 +502,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 14px;
-      transition: transform 0.16s ease, background 0.16s ease;
+      padding: 14px 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .task-row:hover {
-      background: var(--card-hover);
-      transform: translateY(-1px);
+    .task-row:last-child {
+      border-bottom: none;
     }
 
     .task-left {
@@ -530,245 +516,500 @@
       gap: 12px;
     }
 
-    .task-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+    .task-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
-    .task-title {
+    .task-name {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    .task-reward {
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       font-size: 12px;
-      color: var(--gold-2);
-      font-weight: 800;
-      margin-top: 2px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 700;
     }
 
-    .action-chip {
-      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+    .btn-task-pill {
+      background: #f1f5f9;
       color: #0f172a;
       border: none;
       border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 12px;
+      padding: 9px 15px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .action-chip.done {
+    .btn-task-pill.done {
       background: rgba(74, 222, 128, 0.16);
       color: #86efac;
-      border: 1px solid rgba(74, 222, 128, 0.3);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .shop-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 12px;
-      text-align: center;
+    /* Tap Screen */
+    .tap-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      padding-top: 4px;
     }
 
-    .shop-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 208, 56, 0.38);
-    }
-
-    .timer-pill {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .bal-cap {
       font-size: 11px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .shop-art {
-      font-size: 46px;
-      margin: 4px 0;
-      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.4));
-      animation: floatGentle 3.4s ease-in-out infinite;
-    }
-
-    .shop-name {
-      font-size: 14px;
       font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #dbe4f3;
     }
 
-    .shop-price {
+    .bal-huge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 40px;
+      font-weight: 900;
+      margin: 4px 0 18px;
+    }
+
+    .coin-arena {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 24px;
+    }
+
+    .coin-glow {
+      position: absolute;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 210, 56, 0.32) 45%, transparent 72%);
+      animation: glowBreath 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glowBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .big-coin-btn {
+      position: relative;
+      width: 238px;
+      height: 238px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.48));
+      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .big-coin-btn.tap-pop {
+      transform: scale(0.92) rotate(-2deg);
+    }
+
+    .tap-ring {
+      position: absolute;
+      width: 222px;
+      height: 222px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 236, 140, 0.8);
+      pointer-events: none;
+      animation: ringExpand 0.6s ease-out forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.88); opacity: 0.95; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+
+    .float-one {
+      position: absolute;
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--gold-1);
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      animation: floatPlus 0.75s ease-out forwards;
+    }
+
+    @keyframes floatPlus {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -76px) scale(1.2); }
+    }
+
+    .limit-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+    }
+
+    .limit-row {
+      display: flex;
+      justify-content: space-between;
       font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-2);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .profile-box {
+    .bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .bar-val {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e5b84b, #fff099);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .tap-hint {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      opacity: 0.9;
+    }
+
+    /* Auction / Gifts (1:1 without timers) */
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .gift-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
       text-align: center;
-      padding: 20px 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .big-avatar {
+    .gift-card:active {
+      transform: scale(0.97);
+    }
+
+    .gift-art-box {
+      position: relative;
+      height: 126px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .winners-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .gift-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .gift-cost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    /* Profile & Subpages */
+    .profile-head {
+      text-align: center;
+      padding: 10px 0 18px;
+    }
+
+    .profile-pic {
       width: 82px;
       height: 82px;
       border-radius: 50%;
       margin: 0 auto 10px;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-3));
-      color: #241300;
+      background: linear-gradient(135deg, #f59e0b, #7c2d12);
+      color: #fff;
       font-size: 30px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 26px rgba(0,0,0,0.4), 0 0 22px rgba(255, 208, 56, 0.32);
-      border: 3px solid rgba(255, 255, 255, 0.35);
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
 
-    .menu-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .menu-row {
+    .prof-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
-      font-weight: 800;
-      font-size: 14px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .menu-row:hover {
-      background: var(--card-hover);
-      transform: translateX(2px);
+    .prof-btn.gold-tint {
+      background: linear-gradient(90deg, rgba(120, 96, 48, 0.55), rgba(45, 52, 66, 0.9));
+      color: #fde68a;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: #dbe4f3;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 0 10px;
+      cursor: pointer;
+    }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .pack-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 12px 14px;
+      text-align: center;
+    }
+
+    .pack-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .bonus-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #e9d59b;
+      color: #3a2600;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .pack-amount {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+
+    .pack-unit {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pack-buy-btn {
+      width: 100%;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .promo-input {
+      flex: 1;
+      background: rgba(16, 20, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .promo-submit {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     /* Bottom Dock */
     .dock {
       position: fixed;
-      left: 10px;
-      right: 10px;
+      left: 12px;
+      right: 12px;
       bottom: 10px;
-      max-width: 460px;
+      max-width: 456px;
       margin: 0 auto;
       height: 66px;
-      background: rgba(15, 20, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px;
+      background: rgba(24, 30, 41, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 26px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
-      backdrop-filter: blur(16px);
-      z-index: 30;
+      padding: 6px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      z-index: 40;
     }
 
     .dock-btn {
       background: none;
       border: none;
       color: var(--muted);
+      height: 100%;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      height: 100%;
-      transition: transform 0.15s ease, color 0.15s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
     .dock-btn.active {
-      color: #ffffff;
-      transform: translateY(-2px);
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
     }
 
-    .dock-center-wrap {
+    .dock-mid {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       height: 100%;
+      padding-bottom: 4px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    .dock-center-coin {
+    .dock-mid.active {
+      color: #fff;
+    }
+
+    .dock-coin-disc {
       position: absolute;
-      bottom: 11px;
-      width: 62px;
-      height: 62px;
+      top: -22px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: 3px solid #161d2b;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 208, 56, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       transition: transform 0.14s ease;
     }
 
-    .dock-center-coin:active {
-      transform: scale(0.9);
+    .dock-mid:active .dock-coin-disc {
+      transform: scale(0.92);
     }
 
-    .tab-pane {
+    .view {
       display: none;
     }
 
-    .tab-pane.active {
+    .view.active {
       display: block;
-      animation: tabFadeIn 0.26s ease-out;
+      animation: fadeSlide 0.24s ease-out;
     }
 
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .toast {
       position: fixed;
-      top: 16px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: rgba(15, 20, 30, 0.96);
+      transform: translateX(-50%) translateY(-90px);
+      background: rgba(17, 22, 31, 0.96);
       color: #fff;
       border: 1px solid rgba(255, 208, 56, 0.45);
       padding: 11px 18px;
-      border-radius: 16px;
+      border-radius: 15px;
       font-size: 13px;
       font-weight: 800;
-      z-index: 50;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 90;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
       max-width: 90%;
       text-align: center;
     }
@@ -779,19 +1020,41 @@
   </style>
 </head>
 <body>
-  <div class="ambient-layer" id="ambientLayer"></div>
-  <div id="toast" class="toast"></div>
+  <!-- Splash Screen -->
+  <div class="splash" id="splashScreen">
+    <div class="splash-emblem">
+      <svg viewBox="0 0 240 240" width="126" height="126">
+        <circle cx="120" cy="120" r="112" fill="url(#zRim)" />
+        <circle cx="120" cy="120" r="100" fill="url(#zGold)" />
+        <path d="M82 74 L94 46 L120 63 L146 46 L158 74 Z" fill="#fff4b3" stroke="#854600" stroke-width="3.5" stroke-linejoin="round" />
+        <text x="120" y="144" text-anchor="middle" font-size="50" font-weight="900" fill="#ffd84d" stroke="#6e3800" stroke-width="7" paint-order="stroke fill">Zumi</text>
+      </svg>
+    </div>
+    <div class="splash-gifts">
+      <div class="splash-dot" style="background:#2d3748">🐸</div>
+      <div class="splash-dot" style="background:#3d7a52">🧢</div>
+      <div class="splash-dot" style="background:#2f6396">🍑</div>
+      <div class="splash-dot" style="background:#389675">⌚</div>
+    </div>
+    <div class="splash-title">ZumiCoin</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+    <div class="splash-sub">Sovg'alar yuklanmoqda...</div>
+  </div>
 
+  <div class="ambient-layer" id="ambientLayer"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Shared SVG Gradients -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
-      <radialGradient id="zumiGoldGrad" cx="32%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#fff8c9" />
-        <stop offset="42%" stop-color="#ffd23f" />
-        <stop offset="82%" stop-color="#d97706" />
+      <radialGradient id="zGold" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff8c4" />
+        <stop offset="45%" stop-color="#ffd038" />
+        <stop offset="85%" stop-color="#d97706" />
         <stop offset="100%" stop-color="#7c3a00" />
       </radialGradient>
-      <linearGradient id="zumiRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff3a8" />
+      <linearGradient id="zRim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff2a6" />
         <stop offset="50%" stop-color="#f59e0b" />
         <stop offset="100%" stop-color="#78350f" />
       </linearGradient>
@@ -799,175 +1062,245 @@
   </svg>
 
   <div class="app">
+    <!-- Top Header -->
     <div class="topbar">
-      <div class="brand-wrap">
-        <div class="brand-title" id="headerTitle">Zumi Coin</div>
-        <span class="pro-badge">PREMIUM</span>
-      </div>
-      <div class="top-right">
-        <div class="balance-pill" id="balancePill">
-          <svg width="20" height="20" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="29" fill="url(#zumiGoldGrad)" stroke="url(#zumiRimGrad)" stroke-width="4" />
-            <text x="32" y="39" text-anchor="middle" font-size="20" font-weight="900" fill="#3b1d00">Z</text>
+      <div class="page-heading" id="topHeading" style="display:none;">Auksion</div>
+      <div class="top-right" id="topRightGroup">
+        <div class="bal-chip" id="balChip">
+          <svg width="22" height="22" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
           </svg>
-          <span id="topBalance">0</span>
+          <span id="topBalText">100</span>
         </div>
-        <div class="avatar-dot" id="topAvatar">Z</div>
+        <div class="user-avatar" id="topAvatar">Z</div>
       </div>
     </div>
 
     <!-- 1. BOSH -->
-    <section id="tab-home" class="tab-pane active">
+    <section id="view-home" class="view active">
       <div class="card">
-        <div class="hero-box">
-          <div class="gift-3d">🎁</div>
+        <div class="gift-hero">
+          <div class="purple-gift-box">
+            <svg viewBox="0 0 100 100" width="78" height="78">
+              <rect x="16" y="38" width="68" height="50" rx="10" fill="#6355b8" />
+              <rect x="12" y="26" width="76" height="16" rx="7" fill="#7768d4" />
+              <rect x="44" y="26" width="12" height="62" fill="#f6d365" />
+              <path d="M50 26 C34 10, 22 22, 38 26 Z" fill="#f6d365" />
+              <path d="M50 26 C66 10, 78 22, 62 26 Z" fill="#f6d365" />
+            </svg>
+          </div>
           <div>
-            <div class="hero-kicker">30-Kun Sovg‘a Qutisi</div>
-            <div class="hero-big">Yana 30 kun</div>
-            <div class="hero-sub">11 xil yutuqdan biri sizniki bo‘ladi</div>
+            <div class="kicker">30-KUN SOVG'A QUTISI</div>
+            <div class="serif-big">Yana 30 kun</div>
+            <div class="sub-txt">11 xil yutuqdan biri sizniki bo'ladi</div>
           </div>
         </div>
-        <div class="mini-slots">
-          <div class="slot-item">⌚</div>
-          <div class="slot-item">🧢</div>
-          <div class="slot-item">🎀</div>
-          <div class="slot-item">❄️</div>
-          <div class="slot-item">🔔</div>
-          <div class="slot-item">+6</div>
+
+        <div class="mini-strip">
+          <div class="mini-tile" style="background:#3a9978">⌚</div>
+          <div class="mini-tile" style="background:#418258">🧢</div>
+          <div class="mini-tile" style="background:#464e63">🎁</div>
+          <div class="mini-tile" style="background:#389c7b">🔮</div>
+          <div class="mini-tile" style="background:#4b6cb7">🔔</div>
+          <div class="mini-tile" style="background:rgba(255,255,255,0.06)">+6</div>
         </div>
-        <button class="btn-ghost" onclick="switchTab('shop')">✨ Bepul sovg‘a olish &gt;</button>
+
+        <button class="btn-dark-pill" onclick="openTab('auction')">Bepul sovg'a olish &nbsp;&gt;</button>
       </div>
 
-      <div class="section-label">Do‘st bonusi</div>
+      <div class="section-cap">DO'ST BONUSI</div>
       <div class="card">
-        <div class="bonus-header">
+        <div class="bonus-top">
           <div>
-            <div style="font-size:11px;color:var(--muted);font-weight:800;">BONUS BALANS</div>
-            <div class="bonus-amount" id="bonusBal">0 so‘m</div>
+            <div class="kicker">BONUS BALANS</div>
+            <div class="bonus-som" id="bonusSomText">0 so'm</div>
           </div>
-          <button class="pill-btn" onclick="inviteFriend()">+ Do‘st taklif qilish</button>
+          <button class="btn-mini-invite" onclick="inviteFriend()">+ Do'st taklif qilish</button>
         </div>
-        <div class="hero-sub" style="margin-top:8px;">
-          Har bir do‘st (5 ta vazifa bajargach) — bonusingizga <b>+10 000 so‘m</b>.
+
+        <div class="sub-txt" style="margin-top:8px;">
+          Har bir do'st (5 ta vazifa bajargach) — bonusingizga <b style="color:#fff">+10 000 so'm</b>. Bonus faqat baraban uchun.
         </div>
-        <div class="showcase-row">
-          <div class="show-card"><span class="show-emoji">🧢</span><span class="show-name">Zumi Cap</span></div>
-          <div class="show-card"><span class="show-emoji">🔮</span><span class="show-name">Zumi Orb</span></div>
-          <div class="show-card"><span class="show-emoji">⌚</span><span class="show-name">Gold Watch</span></div>
-          <div class="show-card"><span class="show-emoji">👑</span><span class="show-name">Premium</span></div>
+
+        <!-- Roulette Strip -->
+        <div class="roulette-frame">
+          <div class="roulette-needle"></div>
+          <div class="roulette-track" id="rouletteTrack"></div>
         </div>
-        <button class="btn-light" onclick="inviteFriend()">Do‘st taklif qilish</button>
+
+        <button id="spinRouletteBtn" class="btn-spin-ready" style="display:none;" onclick="spinBonusWheel()">
+          🎡 Barabanni aylantirish (10 000 so'm)
+        </button>
+
+        <button class="btn-white-full" onclick="inviteFriend()">Do'st taklif qilish</button>
       </div>
     </section>
 
     <!-- 2. VAZIFALAR -->
-    <section id="tab-tasks" class="tab-pane">
-      <div class="card" style="margin-bottom:12px;">
-        <div style="font-size:16px;font-weight:900;">🎯 Vazifalar &amp; Bonuslar</div>
-        <div class="hero-sub" id="tasksProgressText" style="margin-top:4px;">Bajarilgan vazifalar: 0 / 5</div>
+    <section id="view-tasks" class="view">
+      <div class="task-group" id="mainTasksGroup"></div>
+      <div class="section-cap">DO'ST TAKLIF QILISH</div>
+      <div class="task-group">
+        <div class="task-row" onclick="inviteFriend()" style="cursor:pointer;">
+          <div class="task-left">
+            <div class="task-icon-box">👤+</div>
+            <div>
+              <div class="task-name">Do'st taklif qilish</div>
+              <div class="task-meta">5 ta vazifa bajarsa — bonus</div>
+            </div>
+          </div>
+          <div style="font-size:14px;font-weight:800;color:#e2e8f0;">+10 000 so'm</div>
+        </div>
       </div>
-      <div class="task-list" id="taskList"></div>
     </section>
 
-    <!-- 3. TANGA (MARKAZIY) -->
-    <section id="tab-tap" class="tab-pane">
-      <div class="tap-wrap">
-        <div class="tap-bal-label">BALANS</div>
-        <div class="tap-bal-num">
-          <svg width="34" height="34" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="29" fill="url(#zumiGoldGrad)" stroke="url(#zumiRimGrad)" stroke-width="4" />
-            <text x="32" y="39" text-anchor="middle" font-size="20" font-weight="900" fill="#3b1d00">Z</text>
+    <!-- 3. TANGA -->
+    <section id="view-tap" class="view">
+      <div class="tap-center">
+        <div class="bal-cap">BALANS</div>
+        <div class="bal-huge">
+          <svg width="36" height="36" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
           </svg>
-          <span id="bigBalance">0</span>
+          <span id="centerBalText">100</span>
         </div>
 
-        <div class="coin-stage" id="coinStage">
-          <div class="halo-ring"></div>
-          <button class="coin-btn" id="mainCoinBtn" aria-label="Zumi Coin bosish">
-            <svg viewBox="0 0 240 240" width="100%" height="100%">
-              <circle cx="120" cy="120" r="114" fill="url(#zumiRimGrad)" />
-              <circle cx="120" cy="120" r="102" fill="url(#zumiGoldGrad)" />
-              <circle cx="120" cy="120" r="89" fill="none" stroke="rgba(255, 250, 205, 0.65)" stroke-width="2.5" stroke-dasharray="8 5" />
-              <path d="M82 72 L93 44 L120 62 L147 44 L158 72 Z" fill="#fff3a8" stroke="#8c4a00" stroke-width="3.2" stroke-linejoin="round" />
-              <circle cx="120" cy="54" r="4" fill="#ffffff" />
-              <path d="M56 102 L60 111 L69 115 L60 119 L56 128 L52 119 L43 115 L52 111 Z" fill="#fffbe0" />
-              <path d="M184 118 L188 126 L196 130 L188 134 L184 142 L180 134 L172 130 L180 126 Z" fill="#fffbe0" />
-              <text x="120" y="138" text-anchor="middle" font-size="44" font-weight="900" letter-spacing="1" fill="#ffffff" stroke="#7c3f00" stroke-width="5.5" paint-order="stroke fill">ZUMI</text>
-              <text x="120" y="165" text-anchor="middle" font-size="14" font-weight="900" letter-spacing="2.5" fill="#472400">COIN</text>
-              <ellipse cx="84" cy="60" rx="28" ry="11" transform="rotate(-28 84 60)" fill="#ffffff" opacity="0.38" />
+        <div class="coin-arena" id="coinArena">
+          <div class="coin-glow"></div>
+          <button class="big-coin-btn" id="tapCoinBtn" aria-label="Zumi Coin">
+            <svg viewBox="0 0 260 260" width="100%" height="100%">
+              <circle cx="130" cy="130" r="122" fill="url(#zRim)" />
+              <circle cx="130" cy="130" r="110" fill="url(#zGold)" />
+              <circle cx="130" cy="130" r="98" fill="none" stroke="rgba(130, 70, 0, 0.45)" stroke-width="3" />
+              <!-- Crown -->
+              <path d="M92 84 L104 52 L130 71 L156 52 L168 84 Z" fill="#ffd94a" stroke="#7d4100" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="104" cy="49" r="4" fill="#fff6b3" />
+              <circle cx="130" cy="67" r="4" fill="#fff6b3" />
+              <circle cx="156" cy="49" r="4" fill="#fff6b3" />
+              <!-- 4-point stars -->
+              <path d="M68 86 L72 95 L81 99 L72 103 L68 112 L64 103 L55 99 L64 95 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
+              <path d="M192 86 L196 95 L205 99 L196 103 L192 112 L188 103 L179 99 L188 95 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
+              <path d="M74 166 L77 173 L84 176 L77 179 L74 186 L71 179 L64 176 L71 173 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
+              <path d="M180 174 L185 184 L195 189 L185 194 L180 204 L175 194 L165 189 L175 184 Z" fill="#ffe47a" stroke="#854600" stroke-width="1.5" />
+              <!-- Embossed Zumi Text -->
+              <text x="130" y="154" text-anchor="middle" font-size="64" font-weight="900" letter-spacing="-1" fill="#ffd84d" stroke="#6e3800" stroke-width="8" paint-order="stroke fill">Zumi</text>
+              <!-- Shine highlights -->
+              <ellipse cx="78" cy="64" rx="22" ry="9" transform="rotate(-35 78 64)" fill="#ffffff" opacity="0.55" />
+              <ellipse cx="182" cy="196" rx="18" ry="7" transform="rotate(-35 182 196)" fill="#ffffff" opacity="0.4" />
             </svg>
           </button>
         </div>
 
-        <div class="limit-bar-card">
-          <div class="limit-top">
-            <span>⚡ Bugungi limit</span>
-            <span id="dailyLimitText">0 / 200</span>
+        <div class="limit-card">
+          <div class="limit-row">
+            <span>Bugun</span>
+            <span id="limitRatioText">100 / 500</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="dailyProgress"></div>
+          <div class="bar-bg">
+            <div class="bar-val" id="limitFillBar"></div>
           </div>
         </div>
+
+        <div class="tap-hint">Tangani bosing — har bir bosish +1 ZUMI</div>
       </div>
     </section>
 
-    <!-- 4. SOVG‘ALAR -->
-    <section id="tab-shop" class="tab-pane">
-      <div class="card" style="margin-bottom:12px;">
-        <div style="font-size:18px;font-weight:900;">💎 Sovg‘alar &amp; NFT</div>
-        <div class="hero-sub" style="margin-top:4px;">Yig‘ilgan Zumi Coinlarni sovg‘alarga almashtiring</div>
+    <!-- 4. AUKSION / SOVG'ALAR (TAYMERSIZ 1:1) -->
+    <section id="view-auction" class="view">
+      <div class="sub-txt" style="margin-bottom:10px;color:#e2e8f0;">
+        Eng ko'p tikkanlar sovg'ani oladi. Yutqazsangiz — tangalar to'liq qaytadi.
       </div>
-      <div class="grid-2" id="shopGrid"></div>
+      <div class="gifts-grid" id="auctionGrid"></div>
     </section>
 
     <!-- 5. PROFIL -->
-    <section id="tab-profile" class="tab-pane">
-      <div class="card profile-box">
-        <div class="big-avatar" id="profileAvatar">Z</div>
-        <div style="font-size:19px;font-weight:900;" id="profileName">Zumi Foydalanuvchi</div>
-        <div class="hero-sub" id="profileHandle">@zumi_player · Zumi Coin a’zosi</div>
+    <section id="view-profile" class="view">
+      <div class="profile-head">
+        <div class="profile-pic" id="profileBigAvatar">Z</div>
+        <div style="font-size:20px;margin-bottom:4px;">⚡</div>
+        <div class="sub-txt" id="profileSubText">@zumi_user · ZumiCoin a'zosi</div>
       </div>
 
-      <div class="menu-stack">
-        <div class="menu-row" onclick="openPromo()">
-          <span>🎟️ Promokod</span>
-          <span>&gt;</span>
+      <div class="prof-btn" onclick="openSubView('promo')">
+        <span>🎟️ &nbsp;Promokod</span>
+        <span>&gt;</span>
+      </div>
+      <div class="prof-btn" onclick="showToast('ZumiCoin: Tanga bosing, do‘st taklif qilib baraban aylantiring va sovg‘alar yuting!')">
+        <span>📖 &nbsp;Darslik</span>
+        <span>&gt;</span>
+      </div>
+      <div class="prof-btn gold-tint" onclick="openSubView('buy')">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <svg width="24" height="24" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+          </svg>
+          Pullik bo'lim
+        </span>
+        <span>&gt;</span>
+      </div>
+    </section>
+
+    <!-- SUBPAGE: TANGA SOTIB OLISH -->
+    <section id="view-buy" class="view">
+      <button class="back-link" onclick="openTab('profile')">&lt; &nbsp;Profil</button>
+      <div class="serif-big" style="font-size:30px;">Tanga sotib olish</div>
+      <div class="sub-txt" style="margin-top:4px;color:#dbe4f3;">
+        Katta paketda — ko'proq bonus tanga. To'lov kartaga, avtomatik.
+      </div>
+      <div class="pack-grid" id="packsGrid"></div>
+    </section>
+
+    <!-- SUBPAGE: PROMOKOD -->
+    <section id="view-promo" class="view">
+      <button class="back-link" onclick="openTab('profile')">&lt; &nbsp;Profil</button>
+      <div class="serif-big" style="font-size:32px;">Promokod</div>
+      <div class="sub-txt" style="margin-top:4px;color:#dbe4f3;">
+        Kanal va hamkorlardan olingan kodni kiriting.
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <div class="promo-box" style="margin-top:0;">
+          <input id="promoField" class="promo-input" placeholder="KODNI KIRITING" />
+          <button class="promo-submit" onclick="applyPromoCode()">Faollashtirish</button>
         </div>
-        <div class="menu-row" onclick="showToast('✨ Zumi Coin: 200 kunlik limit, vazifalar va sovg‘alar!')">
-          <span>📘 Darslik</span>
-          <span>&gt;</span>
-        </div>
-        <div class="menu-row" onclick="topUpDemo()">
-          <span>💳 Hisobni to‘ldirish (+2 000 Zumi)</span>
-          <span>&gt;</span>
-        </div>
+      </div>
+      <div class="sub-txt" style="text-align:center;margin-top:12px;">
+        Har bir promokod bitta akkauntga bir marta ishlaydi.
       </div>
     </section>
   </div>
 
+  <!-- Bottom Navigation -->
   <nav class="dock">
-    <button class="dock-btn active" data-tab="home" onclick="switchTab('home')">
+    <button class="dock-btn active" data-tab="home" onclick="openTab('home')">
       <span>🏠</span>
       <span>Bosh</span>
     </button>
-    <button class="dock-btn" data-tab="tasks" onclick="switchTab('tasks')">
-      <span>📋</span>
+    <button class="dock-btn" data-tab="tasks" onclick="openTab('tasks')">
+      <span>☰</span>
       <span>Vazifalar</span>
     </button>
-    <div class="dock-center-wrap">
-      <button class="dock-center-coin" onclick="switchTab('tap')" aria-label="Tanga bo‘limi">
+    <div class="dock-mid" id="dockMidBtn" onclick="openTab('tap')">
+      <div class="dock-coin-disc">
         <svg viewBox="0 0 64 64" width="100%" height="100%">
-          <circle cx="32" cy="32" r="30" fill="url(#zumiRimGrad)" />
-          <circle cx="32" cy="32" r="26" fill="url(#zumiGoldGrad)" />
-          <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="#3b1d00">Zumi</text>
+          <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+          <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+          <path d="M22 20 L25 13 L32 18 L39 13 L42 20 Z" fill="#fff3a8" stroke="#7d4100" stroke-width="1.5" />
+          <text x="32" y="40" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd84d" stroke="#6e3800" stroke-width="2.5" paint-order="stroke fill">Zumi</text>
         </svg>
-      </button>
+      </div>
+      <span>Tanga</span>
     </div>
-    <button class="dock-btn" data-tab="shop" onclick="switchTab('shop')">
-      <span>🎁</span>
-      <span>Sovg‘a</span>
+    <button class="dock-btn" data-tab="auction" onclick="openTab('auction')">
+      <span>🔨</span>
+      <span>Auksion</span>
     </button>
-    <button class="dock-btn" data-tab="profile" onclick="switchTab('profile')">
+    <button class="dock-btn" data-tab="profile" onclick="openTab('profile')">
       <span>👤</span>
       <span>Profil</span>
     </button>
@@ -978,58 +1311,45 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("light");
-      }
     }
 
-    // Spawn ambient premium stickers/sparkles
-    (function spawnAmbient() {
-      const layer = document.getElementById("ambientLayer");
-      const glyphs = ["✨", "🪙", "👑", "💎", "⭐"];
+    // Hide splash after load animation
+    setTimeout(() => {
+      document.getElementById("splashScreen").classList.add("hide");
+    }, 1350);
+
+    // Ambient premium sparkles
+    (function createSparks() {
+      const box = document.getElementById("ambientLayer");
+      const icons = ["✨", "🪙", "👑", "💎", "⭐"];
       for (let i = 0; i < 12; i++) {
-        const el = document.createElement("div");
-        el.className = "spark";
-        el.textContent = glyphs[i % glyphs.length];
-        el.style.left = ((i * 8.5 + 4) % 94) + "%";
-        el.style.animationDuration = (9 + (i % 6) * 2.2) + "s";
-        el.style.animationDelay = -(i * 1.4) + "s";
-        layer.appendChild(el);
+        const s = document.createElement("div");
+        s.className = "spark";
+        s.textContent = icons[i % icons.length];
+        s.style.left = ((i * 8.4 + 3) % 95) + "%";
+        s.style.animationDuration = (10 + (i % 5) * 2.2) + "s";
+        s.style.animationDelay = -(i * 1.3) + "s";
+        box.appendChild(s);
       }
     })();
 
-    const TODAY_KEY = new Date().toISOString().slice(0, 10);
+    const TODAY = new Date().toISOString().slice(0, 10);
+    const DAILY_MAX = 500;
+
     const state = {
-      balance: Number(localStorage.getItem("zumi_bal") || 100),
-      tappedToday: Number(localStorage.getItem("zumi_tap_" + TODAY_KEY) || 0),
-      bonusSom: Number(localStorage.getItem("zumi_bonus") || 0),
-      doneTasks: JSON.parse(localStorage.getItem("zumi_tasks") || "[]")
+      balance: Number(localStorage.getItem("zc_bal") || 100),
+      tapped: Number(localStorage.getItem("zc_tap_" + TODAY) || 100),
+      bonusSom: Number(localStorage.getItem("zc_bonus_som") || 0),
+      doneTasks: JSON.parse(localStorage.getItem("zc_done_tasks") || "[]"),
+      usedPromos: JSON.parse(localStorage.getItem("zc_promos") || "[]")
     };
 
-    const DAILY_LIMIT = 200;
-
-    const tasks = [
-      { id: "t1", ico: "👥", title: "Do‘st taklif qilish", reward: 500 },
-      { id: "t2", ico: "✈️", title: "Telegram kanalga obuna bo‘lish", reward: 300 },
-      { id: "t3", ico: "📢", title: "2-Telegram kanalga obuna bo‘lish", reward: 300 },
-      { id: "t4", ico: "📸", title: "Instagram sahifaga obuna bo‘lish", reward: 300 },
-      { id: "t5", ico: "▶️", title: "YouTube kanalga obuna bo‘lish", reward: 300 }
-    ];
-
-    const items = [
-      { name: "Ayiqcha Gift", emoji: "🧸", cost: 5000, timer: "22:25:20" },
-      { name: "Yurakcha Gift", emoji: "🩷", cost: 5000, timer: "22:08:31" },
-      { name: "Sovg‘a Qutisi", emoji: "🎁", cost: 12000, timer: "01:15:07" },
-      { name: "Yulduzli Raketa", emoji: "🚀", cost: 20000, timer: "14:40:10" },
-      { name: "Olmos Uzuk NFT", emoji: "💍", cost: 45000, timer: "19:12:05" },
-      { name: "Telegram Premium", emoji: "👑", cost: 100000, timer: "1k 22:02:29" }
-    ];
-
-    function saveState() {
-      localStorage.setItem("zumi_bal", String(state.balance));
-      localStorage.setItem("zumi_tap_" + TODAY_KEY, String(state.tappedToday));
-      localStorage.setItem("zumi_bonus", String(state.bonusSom));
-      localStorage.setItem("zumi_tasks", JSON.stringify(state.doneTasks));
+    function persist() {
+      localStorage.setItem("zc_bal", String(state.balance));
+      localStorage.setItem("zc_tap_" + TODAY, String(state.tapped));
+      localStorage.setItem("zc_bonus_som", String(state.bonusSom));
+      localStorage.setItem("zc_done_tasks", JSON.stringify(state.doneTasks));
+      localStorage.setItem("zc_promos", JSON.stringify(state.usedPromos));
     }
 
     function fmt(n) {
@@ -1037,57 +1357,135 @@
     }
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2400);
     }
 
-    function bumpBalancePill() {
-      const pill = document.getElementById("balancePill");
-      pill.classList.remove("bump");
-      void pill.offsetWidth;
-      pill.classList.add("bump");
+    function bumpChip() {
+      const c = document.getElementById("balChip");
+      c.classList.remove("bump");
+      void c.offsetWidth;
+      c.classList.add("bump");
     }
 
-    function renderAll() {
-      document.getElementById("topBalance").textContent = fmt(state.balance);
-      document.getElementById("bigBalance").textContent = fmt(state.balance);
-      document.getElementById("bonusBal").textContent = fmt(state.bonusSom) + " so‘m";
-      document.getElementById("dailyLimitText").textContent = `${state.tappedToday} / ${DAILY_LIMIT}`;
-      const pct = Math.min(100, (state.tappedToday / DAILY_LIMIT) * 100);
-      document.getElementById("dailyProgress").style.width = pct + "%";
-      document.getElementById("tasksProgressText").textContent = `Bajarilgan vazifalar: ${state.doneTasks.length} / ${tasks.length}`;
-
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Zumi Foydalanuvchi";
-        document.getElementById("profileName").textContent = fullName;
-        document.getElementById("profileHandle").textContent = (user.username ? "@" + user.username : "ID: " + user.id) + " · Zumi Coin";
-        const initial = fullName.trim().charAt(0).toUpperCase() || "Z";
-        document.getElementById("topAvatar").textContent = initial;
-        document.getElementById("profileAvatar").textContent = initial;
+    // Premium Vector/3D Gift Artworks
+    function giftSvg(type) {
+      if (type === "lollipop") {
+        return `<svg viewBox="0 0 100 100" width="76" height="76">
+          <rect x="46" y="54" width="8" height="36" rx="4" fill="#cbd5e1" />
+          <circle cx="50" cy="40" r="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="4" />
+          <path d="M50 40 L50 12 A28 28 0 0 1 74 26 Z" fill="#e0e7ff" />
+          <path d="M50 40 L74 54 A28 28 0 0 1 50 68 Z" fill="#e0e7ff" />
+          <path d="M50 40 L26 54 A28 28 0 0 1 26 26 Z" fill="#e0e7ff" />
+        </svg>`;
       }
+      if (type === "heart") {
+        return `<svg viewBox="0 0 100 100" width="78" height="78">
+          <path d="M50 84 C20 64, 12 42, 26 26 C37 15, 48 24, 50 32 C52 24, 63 15, 74 26 C88 42, 80 64, 50 84 Z" fill="#ec4899" />
+          <path d="M18 44 Q50 56 82 44 L78 55 Q50 66 22 55 Z" fill="#facc15" />
+          <circle cx="50" cy="52" r="8" fill="#fde047" />
+        </svg>`;
+      }
+      if (type === "bear") {
+        return `<svg viewBox="0 0 100 100" width="78" height="78">
+          <circle cx="30" cy="26" r="11" fill="#9a6b3b" />
+          <circle cx="70" cy="26" r="11" fill="#9a6b3b" />
+          <circle cx="50" cy="40" r="23" fill="#b07d48" />
+          <ellipse cx="50" cy="70" rx="22" ry="20" fill="#b07d48" />
+          <ellipse cx="50" cy="45" rx="10" ry="7" fill="#e6c39c" />
+          <circle cx="42" cy="36" r="2.8" fill="#1f1409" />
+          <circle cx="58" cy="36" r="2.8" fill="#1f1409" />
+          <circle cx="50" cy="42" r="3.2" fill="#1f1409" />
+        </svg>`;
+      }
+      if (type === "premium") {
+        return `<svg viewBox="0 0 100 100" width="78" height="78">
+          <rect x="24" y="48" width="52" height="36" rx="7" fill="#22c55e" />
+          <rect x="46" y="48" width="8" height="36" fill="#facc15" />
+          <polygon points="50,14 58,32 78,34 63,46 68,64 50,54 32,64 37,46 22,34 42,32" fill="#fde047" stroke="#ca8a04" stroke-width="2" />
+        </svg>`;
+      }
+      if (type === "cap") {
+        return `<svg viewBox="0 0 100 100" width="74" height="74">
+          <path d="M24 56 C24 34, 72 34, 72 56 Z" fill="#4b5563" />
+          <path d="M46 56 L86 60 C82 68, 54 68, 42 62 Z" fill="#374151" />
+        </svg>`;
+      }
+      if (type === "peach") {
+        return `<svg viewBox="0 0 100 100" width="74" height="74">
+          <circle cx="50" cy="54" r="25" fill="#f59e0b" />
+          <path d="M26 50 Q50 60 74 50" stroke="#78350f" stroke-width="4" fill="none" />
+          <path d="M50 28 C58 16, 70 20, 62 30 Z" fill="#22c55e" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 100 100" width="74" height="74">
+        <rect x="38" y="14" width="24" height="72" rx="6" fill="#94a3b8" />
+        <circle cx="50" cy="50" r="22" fill="#f8fafc" stroke="#475569" stroke-width="4" />
+        <line x1="50" y1="50" x2="50" y2="38" stroke="#0f172a" stroke-width="3" />
+        <line x1="50" y1="50" x2="60" y2="50" stroke="#0f172a" stroke-width="3" />
+      </svg>`;
+    }
 
-      renderTasks();
-      renderShop();
+    const rouletteItems = [
+      { name: "Plush Pepe", bg: "#2b3240", art: "🐸", prizeCoins: 1500 },
+      { name: "Durov's Cap", bg: "#3f7a53", art: giftSvg("cap"), prizeCoins: 2500 },
+      { name: "Precious Peach", bg: "#2f6294", art: giftSvg("peach"), prizeCoins: 3000 },
+      { name: "Swiss Watch", bg: "#379675", art: giftSvg("watch"), prizeCoins: 5000 },
+      { name: "Premium", bg: "#593b8c", art: giftSvg("premium"), prizeCoins: 10000 }
+    ];
+
+    const tasksData = [
+      { id: "v1", ico: "📺", title: "Video reklama ko'ring", meta: "+100 · 0/10 · Oxirigacha ko'ring", reward: 100 },
+      { id: "v2", ico: "🔗", title: "Hamkor sahifasini oching", meta: "+100 · 0/5 · 10 soniya qoling", reward: 100 },
+      { id: "v3", ico: "💎", title: "Zumi VIP kanalga obuna bo'ling", meta: "+250 Zumi Coin", reward: 250 },
+      { id: "v4", ico: "✓", title: "Istoriya qo'yish", meta: "+300 ZUMI · Story havolangiz orqali kimdir kirsa", reward: 300 }
+    ];
+
+    const auctionItems = [
+      { name: "Hypno Lollipop", price: 130001, bg: "#9e8b3b", art: giftSvg("lollipop"), badge: "" },
+      { name: "Yurak", price: 22701, bg: "#2b3547", art: giftSvg("heart"), badge: "10 g'olib" },
+      { name: "Ayiqcha", price: 8801, bg: "#2b3547", art: giftSvg("bear"), badge: "10 g'olib" },
+      { name: "Telegram Premium · 1 oy", price: 125001, bg: "#2b3547", art: giftSvg("premium"), badge: "" },
+      { name: "Durov's Cap", price: 45000, bg: "#3b7550", art: giftSvg("cap"), badge: "5 g'olib" },
+      { name: "Swiss Watch", price: 75000, bg: "#338c6e", art: giftSvg("watch"), badge: "3 g'olib" }
+    ];
+
+    const coinPacks = [
+      { coins: 15000, som: "15 000 so'm", bonus: "" },
+      { coins: 31500, som: "30 000 so'm", bonus: "+5%" },
+      { coins: 66000, som: "60 000 so'm", bonus: "+10%" },
+      { coins: 138000, som: "120 000 so'm", bonus: "+15%" },
+      { coins: 300000, som: "250 000 so'm", bonus: "+20%", full: true }
+    ];
+
+    function renderRoulette() {
+      const track = document.getElementById("rouletteTrack");
+      const repeated = [...rouletteItems, ...rouletteItems, ...rouletteItems, ...rouletteItems];
+      track.innerHTML = repeated.map(it => `
+        <div class="r-item">
+          <div class="r-art" style="background:${it.bg};font-size:30px;">${it.art}</div>
+          <div class="r-name">${it.name}</div>
+        </div>
+      `).join("");
     }
 
     function renderTasks() {
-      const wrap = document.getElementById("taskList");
-      wrap.innerHTML = tasks.map(t => {
+      const box = document.getElementById("mainTasksGroup");
+      box.innerHTML = tasksData.map(t => {
         const done = state.doneTasks.includes(t.id);
         return `
           <div class="task-row">
             <div class="task-left">
-              <div class="task-ico">${t.ico}</div>
+              <div class="task-icon-box">${t.ico}</div>
               <div>
-                <div class="task-title">${t.title}</div>
-                <div class="task-reward">+${fmt(t.reward)} Zumi Coin</div>
+                <div class="task-name">${t.title}</div>
+                <div class="task-meta">${t.meta}</div>
               </div>
             </div>
-            <button class="action-chip ${done ? "done" : ""}" onclick="completeTask('${t.id}', ${t.reward})">
+            <button class="btn-task-pill ${done ? "done" : ""}" onclick="doTask('${t.id}', ${t.reward})">
               ${done ? "Bajarildi" : "Bajarish"}
             </button>
           </div>
@@ -1095,134 +1493,251 @@
       }).join("");
     }
 
-    function renderShop() {
-      const grid = document.getElementById("shopGrid");
-      grid.innerHTML = items.map(it => `
-        <div class="shop-card">
-          <div class="timer-pill">⏱ ${it.timer}</div>
-          <div class="shop-art">${it.emoji}</div>
-          <div class="shop-name">${it.name}</div>
-          <div class="shop-price">🪙 ${fmt(it.cost)}</div>
-          <button class="btn-gold" style="padding:9px 10px;font-size:12px;" onclick="buyItem('${it.name}', ${it.cost})">
-            Almashtirish
-          </button>
+    function renderAuction() {
+      const grid = document.getElementById("auctionGrid");
+      grid.innerHTML = auctionItems.map(it => `
+        <div class="gift-card" onclick="bidGift('${it.name}', ${it.price})">
+          <div class="gift-art-box" style="background:${it.bg}">
+            ${it.art}
+            ${it.badge ? `<span class="winners-badge">${it.badge}</span>` : ""}
+          </div>
+          <div class="gift-title">${it.name}</div>
+          <div class="gift-cost">
+            <svg width="18" height="18" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+              <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+              <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+            </svg>
+            <span>${fmt(it.price)}</span>
+          </div>
         </div>
       `).join("");
     }
 
-    function switchTab(name) {
-      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById("tab-" + name);
-      if (target) target.classList.add("active");
-
-      document.querySelectorAll(".dock-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === name);
-      });
-
-      const titles = {
-        home: "Zumi Coin",
-        tasks: "Vazifalar",
-        tap: "Zumi Coin",
-        shop: "Sovg‘alar",
-        profile: "Profil"
-      };
-      document.getElementById("headerTitle").textContent = titles[name] || "Zumi Coin";
+    function renderPacks() {
+      const grid = document.getElementById("packsGrid");
+      grid.innerHTML = coinPacks.map(p => `
+        <div class="pack-card ${p.full ? "full" : ""}">
+          ${p.bonus ? `<span class="bonus-tag">${p.bonus}</span>` : ""}
+          <svg width="46" height="46" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="url(#zRim)" />
+            <circle cx="32" cy="32" r="26" fill="url(#zGold)" />
+            <text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#592c00">Zumi</text>
+          </svg>
+          <div class="pack-amount">${fmt(p.coins)}</div>
+          <div class="pack-unit">ZUMI</div>
+          <button class="pack-buy-btn" onclick="buyPack(${p.coins}, '${p.som}')">${p.som}</button>
+        </div>
+      `).join("");
     }
 
-    const coinBtn = document.getElementById("mainCoinBtn");
-    coinBtn.addEventListener("click", (e) => {
-      if (state.tappedToday >= DAILY_LIMIT) {
-        showToast("Bugungi 200 ta limit tugadi! Ertaga yana urinib ko‘ring.");
+    function syncUI() {
+      document.getElementById("topBalText").textContent = fmt(state.balance);
+      document.getElementById("centerBalText").textContent = fmt(state.balance);
+      document.getElementById("bonusSomText").textContent = fmt(state.bonusSom) + " so'm";
+      document.getElementById("limitRatioText").textContent = `${state.tapped} / ${DAILY_MAX}`;
+      document.getElementById("limitFillBar").style.width = Math.min(100, (state.tapped / DAILY_MAX) * 100) + "%";
+
+      const spinBtn = document.getElementById("spinRouletteBtn");
+      spinBtn.style.display = state.bonusSom >= 10000 ? "block" : "none";
+
+      const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) {
+        const uname = u.username ? "@" + u.username : (u.first_name || "Zumi User");
+        document.getElementById("profileSubText").textContent = `${uname} · ZumiCoin a'zosi`;
+        const letter = (u.first_name || "Z").charAt(0).toUpperCase();
+        if (u.photo_url) {
+          document.getElementById("topAvatar").innerHTML = `<img src="${u.photo_url}" alt="">`;
+          document.getElementById("profileBigAvatar").innerHTML = `<img src="${u.photo_url}" alt="">`;
+        } else {
+          document.getElementById("topAvatar").textContent = letter;
+          document.getElementById("profileBigAvatar").textContent = letter;
+        }
+      }
+    }
+
+    function openTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+
+      document.querySelectorAll(".dock-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.getElementById("dockMidBtn").classList.toggle("active", tab === "tap");
+
+      const heading = document.getElementById("topHeading");
+      const topRight = document.getElementById("topRightGroup");
+
+      if (tab === "auction") {
+        heading.style.display = "block";
+        heading.textContent = "Auksion";
+        topRight.style.display = "flex";
+      } else if (tab === "tap" || tab === "profile") {
+        heading.style.display = "none";
+        topRight.style.display = "none";
+      } else {
+        heading.style.display = "none";
+        topRight.style.display = "flex";
+      }
+    }
+
+    function openSubView(sub) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + sub).classList.add("active");
+      document.getElementById("topHeading").style.display = "none";
+      document.getElementById("topRightGroup").style.display = "none";
+    }
+
+    // Tap Coin Action
+    const tapBtn = document.getElementById("tapCoinBtn");
+    tapBtn.addEventListener("click", (e) => {
+      if (state.tapped >= DAILY_MAX) {
+        showToast("Bugungi 500 ta limit tugadi!");
         return;
       }
-      state.tappedToday += 1;
+      state.tapped += 1;
       state.balance += 1;
-      saveState();
-      renderAll();
-      bumpBalancePill();
+      persist();
+      syncUI();
+      bumpChip();
 
       if (tg && tg.HapticFeedback) {
         tg.HapticFeedback.impactOccurred("medium");
       }
 
-      coinBtn.classList.remove("hit");
-      void coinBtn.offsetWidth;
-      coinBtn.classList.add("hit");
+      tapBtn.classList.remove("tap-pop");
+      void tapBtn.offsetWidth;
+      tapBtn.classList.add("tap-pop");
 
-      const stage = document.getElementById("coinStage");
-      const rect = stage.getBoundingClientRect();
+      const arena = document.getElementById("coinArena");
+      const rect = arena.getBoundingClientRect();
       const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
       const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
 
       const plus = document.createElement("div");
-      plus.className = "float-plus";
+      plus.className = "float-one";
       plus.textContent = "+1 ✨";
       plus.style.left = x + "px";
       plus.style.top = y + "px";
-      stage.appendChild(plus);
-      setTimeout(() => plus.remove(), 800);
+      arena.appendChild(plus);
+      setTimeout(() => plus.remove(), 750);
 
-      const wave = document.createElement("div");
-      wave.className = "ripple-wave";
-      stage.appendChild(wave);
-      setTimeout(() => wave.remove(), 650);
+      const ring = document.createElement("div");
+      ring.className = "tap-ring";
+      arena.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
     });
 
-    function completeTask(id, reward) {
+    // Invite friend -> adds 10 000 so'm and unlocks wheel spin
+    function inviteFriend() {
+      state.bonusSom += 10000;
+      persist();
+      syncUI();
+      showToast("Do'st taklif qilindi! +10 000 so'm qo'shildi — barabanni aylantiring!");
+      if (tg && tg.openTelegramLink) {
+        const shareUrl = "https://t.me/share/url?url=https://t.me/Zumi_coin_bot&text=" + encodeURIComponent("ZumiCoin o'yiniga qo'shil va bepul sovg'alar yutib ol!");
+        tg.openTelegramLink(shareUrl);
+      }
+    }
+
+    let isSpinning = false;
+    function spinBonusWheel() {
+      if (isSpinning) return;
+      if (state.bonusSom < 10000) {
+        showToast("Baraban uchun kamida 10 000 so'm bonus kerak!");
+        return;
+      }
+      isSpinning = true;
+      state.bonusSom -= 10000;
+      persist();
+      syncUI();
+
+      const track = document.getElementById("rouletteTrack");
+      const winIdx = Math.floor(Math.random() * rouletteItems.length);
+      const targetSlot = 10 + winIdx; // lands in 3rd cycle
+      const stepPx = 106; // 96px card + 10px gap
+
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+      void track.offsetWidth;
+
+      track.style.transition = "transform 3.4s cubic-bezier(0.12, 0.85, 0.22, 1)";
+      track.style.transform = `translateX(-${targetSlot * stepPx}px)`;
+
+      setTimeout(() => {
+        const won = rouletteItems[winIdx];
+        state.balance += won.prizeCoins;
+        persist();
+        syncUI();
+        bumpChip();
+        isSpinning = false;
+        showToast(`🎉 Tabriklaymiz! ${won.name} (+${fmt(won.prizeCoins)} Zumi) yutdingiz!`);
+      }, 3500);
+    }
+
+    function doTask(id, reward) {
       if (state.doneTasks.includes(id)) {
-        showToast("Bu vazifa allaqachon bajarilgan!");
+        showToast("Bu vazifa bajarilgan!");
         return;
       }
       state.doneTasks.push(id);
       state.balance += reward;
-      saveState();
-      renderAll();
-      bumpBalancePill();
-      showToast(`+${fmt(reward)} Zumi Coin qo‘shildi!`);
+      persist();
+      renderTasks();
+      syncUI();
+      bumpChip();
+      showToast(`+${fmt(reward)} Zumi Coin qo'shildi!`);
     }
 
-    function buyItem(name, cost) {
-      if (state.balance < cost) {
-        showToast(`Yetarli coin yo‘q! ${fmt(cost)} Zumi Coin kerak.`);
+    function bidGift(name, price) {
+      if (state.balance < price) {
+        showToast(`Yetarli Zumi yo'q! ${fmt(price)} Zumi kerak.`);
         return;
       }
-      state.balance -= cost;
-      saveState();
-      renderAll();
-      bumpBalancePill();
-      showToast(`${name} muvaffaqiyatli olindi!`);
+      state.balance -= price;
+      persist();
+      syncUI();
+      bumpChip();
+      showToast(`✅ ${name} uchun ${fmt(price)} Zumi tikildi!`);
     }
 
-    function inviteFriend() {
-      state.bonusSom += 10000;
-      saveState();
-      renderAll();
-      showToast("Taklif havolasi tayyor! Bonus hisobi yangilandi.");
+    function buyPack(coins, som) {
+      state.balance += coins;
+      persist();
+      syncUI();
+      bumpChip();
+      showToast(`💎 ${som} paket faollashtirildi: +${fmt(coins)} Zumi!`);
     }
 
-    function openPromo() {
-      const code = prompt("Promokodni kiriting (masalan: ZUMI100):");
-      if (!code) return;
-      if (code.trim().toUpperCase() === "ZUMI100") {
-        state.balance += 100;
-        saveState();
-        renderAll();
-        bumpBalancePill();
-        showToast("Promokod ishlatildi: +100 Zumi Coin!");
+    function applyPromoCode() {
+      const inp = document.getElementById("promoField");
+      const code = inp.value.trim().toUpperCase();
+      if (!code) {
+        showToast("Promokodni kiriting!");
+        return;
+      }
+      if (state.usedPromos.includes(code)) {
+        showToast("Bu promokod ishlatilgan!");
+        return;
+      }
+      if (code === "ZUMI100" || code === "ZUMI2026") {
+        state.usedPromos.push(code);
+        state.balance += 500;
+        persist();
+        syncUI();
+        bumpChip();
+        inp.value = "";
+        showToast("🎉 Promokod qabul qilindi: +500 Zumi!");
       } else {
-        showToast("Promokod noto‘g‘ri.");
+        showToast("Noto'g'ri promokod.");
       }
     }
 
-    function topUpDemo() {
-      state.balance += 2000;
-      saveState();
-      renderAll();
-      bumpBalancePill();
-      showToast("Test to‘lov: +2 000 Zumi Coin qo‘shildi!");
-    }
-
-    renderAll();
+    renderRoulette();
+    renderTasks();
+    renderAuction();
+    renderPacks();
+    syncUI();
   </script>
 </body>
 </html>
